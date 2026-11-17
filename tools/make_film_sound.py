@@ -7,7 +7,9 @@
 
 Everything is written to ~/work/insiyab-run/film/audio/ (or --out), outside git. The key is read from the file named and is never
 printed. `voice` and `effects` are the only paid calls; each skips a file that already exists unless --force is given, and each
-prints how many characters or seconds it asked for. The mix can be rebuilt as often as wanted for nothing.
+prints how many characters or seconds it asked for. The mix can be rebuilt as often as wanted for nothing. A line's file is named by its
+place in LINES (vo-01.mp3 is the first line): when lines are added or removed, copy a kept recording in under its new number first, so
+that only the changed lines are asked for.
 
 The shape of the sound follows the story. The problem is built up: a pulse that quickens, a drone a semitone out of tune, a clock
 that runs faster, a rising noise. At 29.0 seconds it is cut to silence, on the line that says nobody did anything wrong. The solution
@@ -23,26 +25,31 @@ LENGTH = 60.0
 DROP = 29.0                      # the cut to silence: the turn from the problem to the answer
 
 # The words, and the second each line starts. The voice says no number: numbers are drawn on the panels from the bundle.
+# Plain words (17 November, evening): the story is the evening. The same bus, on the same timetable, is on time in the morning and
+# late in the evening, with the same crowd; the trip takes longer than the timetable allows and the short break cannot make it up.
+# Line 8 ("Nobody did anything wrong...") and line 14 ("Insiyab.") keep their earlier recordings, word for word.
 LINES = [
-    (0.6, "Five in the morning. He is already awake."),
-    (4.6, "The bus is his way to work."),
-    (8.6, "It comes. And it is full."),
-    (13.0, "No seat."),
-    (15.6, "On another route, on another trip, a bigger bus runs almost empty."),
-    (22.0, "Too many people here. Too many empty seats there. And no timetable shows it."),
+    (0.6, "Every day, he waits for the same bus."),
+    (4.6, "In the morning, it comes on time."),
+    (8.6, "In the evening, the same bus, on the same timetable, comes late."),
+    (13.8, "It is not more people. It is the same crowd."),
+    (17.8, "The evening trip simply takes longer than the timetable allows."),
+    (22.4, "The bus gets only a short break between trips."),
+    (25.6, "So its next trip starts late too."),
     (29.6, "Nobody did anything wrong. The timetable was written before the day happened."),
-    (35.0, "Insiyab replays the day, minute by minute, and looks ahead."),
-    (38.8, "It forecasts how many will board at each stop, up to two hours ahead. And how late each bus will be, stops before it arrives."),
-    (47.5, "So a planner can put the bigger bus where the people are."),
-    (50.7, "And a passenger can choose the bus with room, and be thanked for it."),
-    (54.6, "Same buses. Same drivers. A seat for the journey."),
+    (35.0, "Insiyab replays the day."),
+    (38.0, "It forecasts how long each trip will really take."),
+    (41.8, "It tells the planner where the timetable needs more time."),
+    (46.0, "The planner decides what changes."),
+    (49.2, "Passengers who choose a bus with room can be thanked for it."),
     (58.4, "Insiyab."),
 ]
-# Recorded effects: (file, what to ask for, seconds, start in the film, level)
+# Recorded effects: (file, what to ask for, seconds, start in the film, level). The recordings are unchanged; only the starts moved
+# to the new beats: the morning bus pulls in at 4.4, the evening crowd is heard at 13.6.
 EFFECTS = [
     ("street-dawn", "Quiet city street before sunrise, distant traffic hum, a few birds, light wind, calm ambience, no music", 9.0, 0.0, 0.5),
-    ("bus-arrives", "A city bus approaches and pulls up at a stop, engine rumble, air brakes hiss loudly, doors open with a pneumatic sound", 6.0, 6.6, 0.8),
-    ("crowded-bus", "Inside a packed commuter bus, tense crowd murmur, people pressed together, engine drone, rattling handrails, no speech that can be understood", 9.0, 12.4, 0.55),
+    ("bus-arrives", "A city bus approaches and pulls up at a stop, engine rumble, air brakes hiss loudly, doors open with a pneumatic sound", 6.0, 3.4, 0.8),
+    ("crowded-bus", "Inside a packed commuter bus, tense crowd murmur, people pressed together, engine drone, rattling handrails, no speech that can be understood", 9.0, 13.2, 0.55),
     ("city-rush", "Busy city traffic at rush hour, impatient car horns, engines, urgent and stressful, building intensity", 9.0, 19.6, 0.5),
     ("bus-leaves", "City bus doors close softly and the bus pulls away smoothly, engine fading into the distance, calm", 5.0, 54.8, 0.6),
 ]
@@ -140,7 +147,8 @@ def mix(out):
         release += 0.055 * level * pad_in * shimmer * (np.sin(2 * np.pi * freq * t) + 0.5 * np.sin(2 * np.pi * freq * 1.003 * t))
     for s in np.arange(36.0, 54.1, 1.0):                                                                        # once a second: order
         place(release, burst(1500, 0.05, 0.012), s, 0.09)
-    for clip_name, start, level in (("whoosh", 15.4, 0.6), ("page-turn", 47.4, 0.5), ("beat", 47.5, 0.7), ("chime", 51.9, 0.7), ("card-tap", 53.5, 0.7)):
+    # whoosh: the drawing of the trips arrives; page-turn: the forecast drawing; beat: the planner decides; chime and card-tap: the offer
+    for clip_name, start, level in (("whoosh", 17.4, 0.6), ("page-turn", 37.6, 0.5), ("beat", 46.0, 0.7), ("chime", 50.4, 0.7), ("card-tap", 52.2, 0.7)):
         path = os.path.join(out, clip_name + ".wav")
         if os.path.exists(path): place(release, load(path), start, level); cues.append((clip_name, start))
 
