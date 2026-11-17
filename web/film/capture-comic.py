@@ -5,7 +5,7 @@ site=pathlib.Path(sys.argv[1]).resolve();out=pathlib.Path(sys.argv[2]).resolve()
 manifest=json.loads((out/'comic.json').read_text())
 with sync_playwright() as p:
  browser=p.chromium.launch(args=['--use-angle=metal'])
- for name in ['waiting','full','spare','changed','office','map']:
+ for name in ['waiting','full','office','map']:   # the exchange scenes (spare, changed) left the film with the bigger-bus beat
   context=browser.new_context(viewport={'width':1440,'height':960},offline=True,record_video_dir=str(out/'work'),record_video_size={'width':1440,'height':960})
   page=context.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
   if name=='map':
