@@ -244,6 +244,10 @@ The range of the gain lies above zero: on these rows the model beat the best nai
 | The bus stays as late as it is now | 33,063 | 51.10 | 85.63 |  |
 | Boosted trees on the bus's run so far, the timetable ahead and the bus in front | 33,063 | 37.40 | 66.24 | +27 in 100 (+1 to +47) |
 
+## Seasonal normalisation and standby placement
+
+(seasonal normalisation section could not be generated: No module named 'pandas')
+
 ## Why these models
 
 One day of data, a table of mixed features, and a planner who must be able to trust the answer. Boosted trees with a loss made for counts took the M5 forecasting competition and lead published work on bus boardings; a plain count model is kept beside them to show how much of the answer is simple; a deep network would have nothing to learn its extra freedom from. The comparison and its sources are in `docs/research/research-methods.md`.
