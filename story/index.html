@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Insiyab: Dubai's bus day, replayed</title>
-<meta name="description" content="One real service day of Dubai's buses, replayed in 3D: why the evening breaks, and a forecast that knows 30 minutes early.">
+<title>Insiyab: one real day of Dubai's buses</title>
+<meta name="description" content="One real day of Dubai's buses, shown in 3D: why evening buses run late, and a forecast of each trip's time, made 30 minutes before it leaves.">
 <meta name="theme-color" content="#0E5A73">
 <style>
 :root{--sea:#0E5A73;--red:#E21F26;--gold:#C8A24A;--goldtext:#7E5F17;--sand:#F5EFE3;--card:#FFFCF6;--line:#E4D9C4;--ink:#1E1A16;--muted:#6F6350}
@@ -134,20 +134,20 @@ nav .links a.live{color:#fff;border:1px solid var(--gold);border-radius:999px;pa
 <nav>
   <a class="brand" href="#film">Insiyab<span>.</span></a>
   <div class="links">
-    <a href="#film">Film</a>
+    <a href="#film">The film</a>
     <a href="#descent">The day</a>
     <a href="#problem">The problem</a>
     <a href="#answer">Our answer</a>
     <a href="#built">How it's built</a>
-    <a class="live" href="https://dss-8a0eac1b-a0da2b15-dku.eu-west-2.app.dataiku.io/projects/INSIYAB/webapps/kvDViy2_insiyab/view" target="_blank" rel="noopener">Live in Dataiku</a>
+    <a class="live" href="https://dss-8a0eac1b-a0da2b15-dku.eu-west-2.app.dataiku.io/projects/INSIYAB/webapps/kvDViy2_insiyab/view" target="_blank" rel="noopener">See it in Dataiku</a>
   </div>
 </nav>
 
 <header id="film">
   <p class="ey2">RTA Future Move Hackathon, with Dataiku</p>
-  <video id="fv" src="film.mp4" controls playsinline preload="metadata" aria-label="The Insiyab film, one minute"></video>
-  <p class="gone" id="fgone" hidden>The film is played from the presenter's laptop. The day itself starts below.</p>
-  <div class="row"><span>One minute. Then the real day, in six numbers.</span><a class="btn ghost" href="#descent">Skip to the day</a></div>
+  <video id="fv" src="film.mp4" controls playsinline preload="metadata" aria-label="The Insiyab film, one minute long"></video>
+  <p class="gone" id="fgone" hidden>The film plays from the presenter's laptop. The real day starts below.</p>
+  <div class="row"><span>A one-minute film. Then one real day, in six numbers.</span><a class="btn ghost" href="#descent">Skip the film</a></div>
 </header>
 
 <div id="descent">
@@ -158,59 +158,59 @@ nav .links a.live{color:#fff;border:1px solid var(--gold);border-radius:999px;pa
     <div class="cap hero" data-c="0" data-w="0.07">
       <p class="n">RTA Future Move Hackathon, with Dataiku</p>
       <h1>Insiyab<span>.</span></h1>
-      <p>The evening breaks. <span>Ride down to see why.</span></p>
+      <p>Evening buses run late. <span>Scroll down to see why.</span></p>
     </div>
     <div class="cap" data-c="0.19">
-      <p class="n">01 · The day</p>
+      <p class="n">01 · One real day</p>
       <div class="num">1,056,343</div>
-      <p class="unit">card taps in one service day</p>
+      <p class="unit">nol card taps in one day, as people got on and off</p>
       <div class="sub"><span><b>11,201</b> trips</span><span><b>1,071</b> buses</span><span><b>166</b> routes</span></div>
       <p class="so">Every bus, at every stop, on Monday 15 December 2025.</p>
       <span class="chip cm">Measured on the real day</span>
     </div>
     <div class="cap" data-c="0.34">
-      <p class="n">02 · The gap</p>
+      <p class="n">02 · Evening buses leave late</p>
       <div class="num"><span class="r">47%</span></div>
-      <p class="unit">of departures leave 5+ minutes late at 19:00</p>
-      <div class="sub"><span><b>16%</b> at 07:00, the same day</span><span><b class="r">3 times</b> as many late</span></div>
+      <p class="unit">of buses leave 5 or more minutes late at 7 pm: almost 1 in 2</p>
+      <div class="sub"><span><b>16%</b> at 7 am, the same day</span><span><b class="r">3 times</b> as many late</span></div>
       <p class="so">Same buses, same drivers, same timetable. Only the hour changed.</p>
       <span class="chip cm">Measured on the real day</span>
     </div>
     <div class="cap" data-c="0.5">
-      <p class="n">03 · The cause</p>
+      <p class="n">03 · Evening trips take longer than planned</p>
       <div class="num"><span class="r">+29</span><small>min</small></div>
-      <p class="unit">longer than planned, route 310 at 18:00</p>
-      <div class="sub"><span><b>67</b> planned</span><span><b class="r">96</b> taken</span><span><b>16</b> layover</span></div>
-      <p class="so">The layover is about 16 minutes at every hour. It cannot absorb 29, so the next trip leaves <b class="r">13 minutes late</b>.</p>
+      <p class="unit">longer than the timetable allows: route 310 at 6 pm</p>
+      <div class="sub"><span><b>67</b> min planned</span><span><b class="r">96</b> min it took</span><span><b>16</b> min break</span></div>
+      <p class="so">Each bus gets a break of about 16 minutes before its next trip, at every hour. 16 minutes cannot make up 29, so the next trip leaves <b class="r">13 minutes late</b>.</p>
       <span class="chip ci">Illustration built from measured figures</span>
     </div>
     <div class="cap" data-c="0.65">
-      <p class="n">04 · The spread</p>
+      <p class="n">04 · One late trip makes the next one late</p>
       <div class="num"><span class="r">870</span><small>of 936</small></div>
-      <p class="unit">late starts followed the same bus arriving late</p>
-      <div class="sub"><span><b>93%</b> inherited</span><span><b>604 of 998</b> by a second count</span></div>
-      <p class="so">Lateness rides with the bus, from one trip into the next.</p>
+      <p class="unit">trips that started late came after the same bus arrived late</p>
+      <div class="sub"><span><b>93%</b> more than 9 in 10</span><span><b>604 of 998</b> counted a second way</span></div>
+      <p class="so">When a bus arrives late, its next trip starts late too.</p>
       <span class="chip cm">Measured on the real day</span>
     </div>
     <div class="cap" data-c="0.79">
-      <p class="n">05 · The shortfall</p>
-      <div class="num"><span class="r">244</span><small>bus hours</small></div>
-      <p class="unit">of running time the evening timetable does not hold</p>
-      <div class="sub"><span><b>630</b> in the whole day</span><span><b class="r">118</b> routes short at 18:00</span></div>
-      <p class="so">Each pillar is a route. Red is short of buses at 18:00 by RTA's own rule of thumb, which leans high. Positions are arbitrary.</p>
+      <p class="n">05 · The time the timetable is missing</p>
+      <div class="num"><span class="r">244</span><small>hours</small></div>
+      <p class="unit">of bus time missing from the timetable between 4 pm and 7 pm</p>
+      <div class="sub"><span><b>630</b> in the whole day</span><span><b class="r">118</b> routes short of buses at 6 pm</span></div>
+      <p class="so">Each bar is one route. Red means too few buses at 6 pm, by RTA's quick rule, which tends to ask for too many buses. The order of the bars means nothing.</p>
       <span class="chip cm">Measured on the real day</span>
     </div>
     <div class="cap" data-c="0.93" data-w="0.09">
-      <p class="n">06 · The forecast</p>
+      <p class="n">06 · A forecast: what we expect to happen, said ahead of time</p>
       <div class="num"><span class="s">15%</span><small>closer</small></div>
-      <p class="unit">than RTA's timetable, 30 minutes before the trip</p>
-      <div class="sub"><span><b>8.25</b> timetable</span><span><b>7.42</b> simple rule</span><span><b class="s">6.97</b> model</span></div>
-      <p class="so">Average miss in minutes over 2,043 evening trips the model had never seen.</p>
+      <p class="unit">to the real trip time than RTA's timetable, 30 minutes before each trip</p>
+      <div class="sub"><span><b>8.25</b> min, timetable</span><span><b>7.42</b> min, simple guess</span><span><b class="s">6.97</b> min, model</span></div>
+      <p class="so">The average miss, in minutes, on 2,043 evening trips the model had not seen.</p>
       <span class="chip cm">Measured on the real day</span>
     </div>
 
-    <div class="hint" id="hint">Scroll to ride down</div>
-    <span class="note">3D scene illustrative · figures measured</span>
+    <div class="hint" id="hint">Scroll down</div>
+    <span class="note">3D scene: a drawing, not a measurement · figures measured</span>
     <div class="progress" id="prog"></div>
   </div>
 </div>
@@ -218,15 +218,15 @@ nav .links a.live{color:#fff;border:1px solid var(--gold);border-radius:999px;pa
 <section id="problem" class="alt">
   <div class="wrap">
     <p class="ey reveal">The problem</p>
-    <h2 class="big reveal">One timetable.<br><span>A whole day.</span></h2>
-    <p class="lede reveal">RTA gives each bus route one running time and one layover of about 16 minutes for the whole day. Evening trips take longer than that plan allows, <b>so the lateness is passed from each trip to the same bus's next one.</b></p>
+    <h2 class="big reveal">One timetable.<br><span>The same all day.</span></h2>
+    <p class="lede reveal">RTA gives each bus route one planned trip time for the whole day, and a break of about 16 minutes between trips. Evening trips take longer than that plan allows. <b>So when a trip ends late, the same bus starts its next trip late.</b></p>
     <div class="steps reveal">
-      <div><p class="k">1 · It is not the crowd</p><b>48,724 <span style="color:var(--muted);font-size:.5em">vs</span> 49,707</b><h3>The same boardings at 08:00 and at 18:00.</h3><p>Lateness goes from 19% to 45%.</p></div>
-      <div><p class="k">2 · It is the running time</p><b class="r">67 → 96</b><h3>Minutes planned, minutes taken.</h3><p>Route 310 at 18:00, the middle trip.</p></div>
-      <div><p class="k">3 · The layover cannot absorb it</p><b>16</b><h3>Minutes of layover, at every hour.</h3><p>Not enough for a trip that runs 29 long.</p></div>
-      <div><p class="k">4 · So lateness is inherited</p><b class="r">870 <span style="color:var(--muted);font-size:.5em">of 936</span></b><h3>Late starts that followed the same bus arriving late.</h3><p>Nobody is doing anything wrong.</p></div>
+      <div><p class="k">1 · It is not the crowd</p><b>48,724 <span style="color:var(--muted);font-size:.5em">vs</span> 49,707</b><h3>About the same number of people got on at 8 am and at 6 pm.</h3><p>But buses leaving late go from 19% to 45%.</p></div>
+      <div><p class="k">2 · It is the trip time</p><b class="r">67 → 96</b><h3>Minutes planned, minutes it really took.</h3><p>Route 310 at 6 pm, the middle trip of the hour.</p></div>
+      <div><p class="k">3 · The break cannot make up for it</p><b>16</b><h3>Minutes of break between trips, at every hour.</h3><p>16 minutes cannot make up 29.</p></div>
+      <div><p class="k">4 · So one late trip makes the next one late</p><b class="r">870 <span style="color:var(--muted);font-size:.5em">of 936</span></b><h3>Trips that started late, after the same bus arrived late.</h3><p>Nobody is doing anything wrong.</p></div>
     </div>
-    <p class="question reveal">Which routes, at which hours, need more running time, <span>and how many minutes?</span></p>
+    <p class="question reveal">Which routes, at which hours, need more trip time, <span>and how many minutes?</span></p>
     <span class="chip cm reveal" style="margin-top:28px">Measured on the real day</span>
   </div>
 </section>
@@ -234,28 +234,28 @@ nav .links a.live{color:#fff;border:1px solid var(--gold);border-radius:999px;pa
 <section id="clock">
   <div class="wrap">
     <p class="ey reveal">Why it is not the crowd</p>
-    <h2 class="big reveal">Same crowd.<br><span>Different clock.</span></h2>
-    <p class="lede reveal">The two peaks carry almost the same number of passengers. The morning copes. The evening does not. So the cause is not demand: it is how long the trips take against what the timetable allows.</p>
+    <h2 class="big reveal">Same crowd.<br><span>Different hour.</span></h2>
+    <p class="lede reveal">At the two busiest hours, almost the same number of people get on. In the morning, most buses leave on time. In the evening, almost half leave late. So the cause is not how many people travel. It is how long the trips take, compared with what the timetable allows.</p>
     <div class="pair reveal">
-      <div class="fig"><b id="f-b8"></b><span>boardings in the 08:00 hour</span></div>
-      <div class="fig"><b id="f-l8"></b><span>of departures 5+ minutes late at 08:00</span></div>
-      <div class="fig"><b id="f-b18"></b><span>boardings in the 18:00 hour</span></div>
-      <div class="fig"><b id="f-l18" class="r"></b><span>of departures 5+ minutes late at 18:00</span></div>
+      <div class="fig"><b id="f-b8"></b><span>people got on between 8 and 9 am</span></div>
+      <div class="fig"><b id="f-l8"></b><span>of buses left 5 or more minutes late, 8 to 9 am</span></div>
+      <div class="fig"><b id="f-b18"></b><span>people got on between 6 and 7 pm</span></div>
+      <div class="fig"><b id="f-l18" class="r"></b><span>of buses left 5 or more minutes late, 6 to 7 pm</span></div>
     </div>
-    <div class="chart reveal" id="ch-clock" role="img" aria-label="Boardings by hour as bars, with the share of departures five or more minutes late as a line. Two boarding peaks of similar height; the late share is far higher in the evening."></div>
-    <div class="key reveal"><span><i style="background:#D8CBB2"></i>Boardings in the hour</span><span><i style="background:var(--red)"></i>Departures 5+ minutes late, per cent</span></div>
-    <p class="src reveal">Read from the Dataiku flow: demand_by_hour and punctuality_by_hour. Hours with fewer than 500 departures are left off the line. Times after midnight belong to the same service day.</p>
+    <div class="chart reveal" id="ch-clock" role="img" aria-label="Bars: people getting on, hour by hour. Line: the share of buses leaving five or more minutes late. The two busiest hours have bars of about the same height, but the line is far higher in the evening."></div>
+    <div class="key reveal"><span><i style="background:#D8CBB2"></i>People getting on, in the hour</span><span><i style="background:var(--red)"></i>Buses leaving 5 or more minutes late, per cent</span></div>
+    <p class="src reveal">Read from the Dataiku Flow: demand_by_hour and punctuality_by_hour. The line leaves out hours when fewer than 500 buses left. Times after midnight count as part of the same day.</p>
     <span class="chip cm reveal">Measured on the real day</span>
   </div>
 </section>
 
 <section class="alt" id="short">
   <div class="wrap">
-    <p class="ey reveal">Where the timetable is short</p>
-    <h2 class="big reveal"><span id="f-eve" class="r"></span> bus hours.<br><span>Three hours of the day.</span></h2>
-    <p class="lede reveal">For each route, direction and hour: the running time RTA planned, against the time that would cover 85 trips in 100. The difference, added up, is the running time the timetable does not hold. Across the whole day it is <b id="f-day"></b> bus hours.</p>
-    <div class="chart reveal" id="ch-ledger" role="img" aria-label="Extra bus hours needed by hour of the day. The three evening hours from 16:00 stand far above the rest."></div>
-    <p class="src reveal">Read from the Dataiku flow: running_time_ledger_by_hour. A second analysis by a teammate, with other code, finds 569 bus hours for the day.</p>
+    <p class="ey reveal">Where the timetable is short of time</p>
+    <h2 class="big reveal"><span id="f-eve" class="r"></span> hours of bus time.<br><span>Missing from 4 pm to 7 pm alone.</span></h2>
+    <p class="lede reveal">For each route, direction and hour, we compare two things: the trip time RTA planned, and enough time for 85 trips out of 100. Add up the difference, and you get the time missing from the timetable. Across the whole day it is <b id="f-day"></b> hours of bus time.</p>
+    <div class="chart reveal" id="ch-ledger" role="img" aria-label="Extra hours of bus time needed, for each hour of the day. The three evening hours from 4 pm are far higher than the rest."></div>
+    <p class="src reveal">Read from the Dataiku Flow: running_time_ledger_by_hour. A teammate counted it again with different code and got 569 hours of bus time for the day.</p>
     <span class="chip cm reveal">Measured on the real day</span>
   </div>
 </section>
@@ -263,22 +263,22 @@ nav .links a.live{color:#fff;border:1px solid var(--gold);border-radius:999px;pa
 <section id="answer">
   <div class="wrap">
     <p class="ey reveal">Our answer</p>
-    <h2 class="big reveal">Forecast the real evening.<br><span>Tell the planner where to give it time.</span></h2>
+    <h2 class="big reveal">Forecast how long evening trips take.<br><span>Show where the timetable needs more time.</span></h2>
     <div class="steps reveal">
-      <div><p class="k">A forecast</p><b class="s">30 min</b><h3>before each trip: how long will it really take?</h3><p>15% closer than the timetable on an evening it never saw.</p></div>
-      <div><p class="k">A worklist</p><b>244</b><h3>bus hours, turned into minutes per route and hour.</h3><p>The planner accepts or sets aside each row.</p></div>
-      <div><p class="k">A second ranking</p><b>695</b><h3>boardings in one hour on route C01 at 18:00, with 85% of departures late.</h3><p>Where lateness reaches the most passengers.</p></div>
+      <div><p class="k">A forecast</p><b class="s">30 min</b><h3>before each trip: how long will it really take?</h3><p>15% closer than the timetable, on an evening the model had not seen.</p></div>
+      <div><p class="k">A list for the planner</p><b>244</b><h3>hours of bus time, split into minutes for each route and hour.</h3><p>The planner, who writes the timetable, accepts or sets aside each row.</p></div>
+      <div><p class="k">A second list</p><b>695</b><h3>people got on route C01 between 6 and 7 pm, and 85% of its buses left late.</h3><p>It shows where late buses carry the most passengers.</p></div>
     </div>
   </div>
 </section>
 
 <section id="worklist">
   <div class="wrap">
-    <p class="ey reveal">What a planner gets</p>
+    <p class="ey reveal">What the planner gets</p>
     <h2 class="big reveal">A list.<br><span>Not a dashboard.</span></h2>
-    <p class="lede reveal">The routes and hours where the plan falls furthest short, and the minutes each one needs. The planner accepts or sets aside each row. <b>Nothing applies itself.</b></p>
-    <div class="tscroll reveal"><table id="tb-work" aria-label="The eight route and hour rows needing the most extra running time"></table></div>
-    <p class="src reveal">Read from the Dataiku flow: running_time_bands, rows with 5 or more trips, ranked by extra minutes times trips. In the Dataiku web app this is the "Planner's worklist" tab, with Accept and Set aside on each row.</p>
+    <p class="lede reveal">The routes and hours where the timetable is furthest short of time, and the minutes each one needs. The planner accepts or sets aside each row. <b>Nothing changes by itself.</b></p>
+    <div class="tscroll reveal"><table id="tb-work" aria-label="The eight routes and hours that need the most extra trip time"></table></div>
+    <p class="src reveal">Read from the Dataiku Flow: running_time_bands. Only rows with 5 or more trips, ranked by extra minutes times the number of trips. In the Dataiku web app this is the "Planner's worklist" tab, with Accept and Set aside on each row.</p>
     <span class="chip cm reveal">Measured on the real day</span>
   </div>
 </section>
@@ -286,23 +286,23 @@ nav .links a.live{color:#fff;border:1px solid var(--gold);border-radius:999px;pa
 <section id="forecast" class="alt">
   <div class="wrap">
     <p class="ey reveal">The forecast</p>
-    <h2 class="big reveal">Know the evening<br><span>30 minutes early.</span></h2>
-    <p class="lede reveal">Gradient-boosted trees, trained on the trips before 16:00 and tested on an evening they had never seen. Average miss in minutes; lower is better.</p>
+    <h2 class="big reveal">Forecast each trip<br><span>30 minutes before it leaves.</span></h2>
+    <p class="lede reveal">The model (gradient-boosted trees) learned from the trips before 4 pm. Then we tested it on evening trips it had not seen. The bars show the average miss, in minutes. Lower is better.</p>
     <div class="bars reveal">
       <div class="bar"><b>8.25<small> min</small></b><div class="fill" data-h="100"></div><span>RTA's timetable</span></div>
-      <div class="bar"><b>7.42<small> min</small></b><div class="fill" data-h="89.9" style="background:var(--gold)"></div><span>Best simple rule: this route earlier that day</span></div>
-      <div class="bar"><b class="s">6.97<small> min</small></b><div class="fill" data-h="84.5" style="background:var(--sea)"></div><span>The model: 15% better, range 12% to 19%</span></div>
+      <div class="bar"><b>7.42<small> min</small></b><div class="fill" data-h="89.9" style="background:var(--gold)"></div><span>Best simple guess: how the route ran earlier</span></div>
+      <div class="bar"><b class="s">6.97<small> min</small></b><div class="fill" data-h="84.5" style="background:var(--sea)"></div><span>The model: 15% closer (between 12% and 19%)</span></div>
     </div>
-    <div class="tscroll reveal"><table id="tb-acc" aria-label="Three accuracy measures for three methods on 2,043 evening trips"></table></div>
-    <p class="src reveal">Read from the Dataiku flow: running_time_metrics, trips due from 16:00 to 18:59. MAE is the average miss; RMSE weights large misses more; MAPE is the miss as a share of the trip.</p>
+    <div class="tscroll reveal"><table id="tb-acc" aria-label="Three ways to measure the miss, for three methods, on 2,043 evening trips"></table></div>
+    <p class="src reveal">Read from the Dataiku Flow: running_time_metrics. Trips due to leave between 4 pm and 7 pm.</p>
     <h3 class="big reveal" style="font-size:clamp(28px,3.4vw,44px);margin-top:120px">Where it helps, hour by hour.</h3>
-    <div class="chart reveal" id="ch-miss" role="img" aria-label="Average miss by hour from 16:00 for the timetable and the model. The model is closer in the evening peak and no better late at night."></div>
+    <div class="chart reveal" id="ch-miss" role="img" aria-label="Average miss, hour by hour from 4 pm, for the timetable and the model. The model is closer in the busy evening hours and no better late at night."></div>
     <div class="key reveal"><span><i style="background:#D8CBB2"></i>RTA's timetable</span><span><i style="background:var(--sea)"></i>The model</span></div>
     <h3 class="big reveal" style="font-size:clamp(28px,3.4vw,44px);margin-top:120px">What it does not do.</h3>
     <div class="grid reveal">
-      <div class="card"><h3>Only 6% past the simple rule.</h3><p>Most of the gain comes from knowing how the route ran earlier that day.</p></div>
-      <div class="card"><h3>Live signals add nothing at 30 minutes.</h3><p>A bus's previous trip has not finished when the forecast is made.</p></div>
-      <div class="card"><h3>After 21:00, the timetable wins.</h3><p>It is an evening-peak tool, and we say so.</p></div>
+      <div class="card"><h3>Only 6% closer than the simple guess.</h3><p>Most of the gain comes from knowing how the route ran earlier that day.</p></div>
+      <div class="card"><h3>Live bus data adds nothing, 30 minutes ahead.</h3><p>When we make the forecast, the bus's trip before has not finished yet.</p></div>
+      <div class="card"><h3>After 9 pm, the timetable does better.</h3><p>The model is for the busy evening hours, and we say so.</p></div>
       <div class="card"><h3>One day of data.</h3><p>Every number comes from Monday 15 December 2025.</p></div>
     </div>
   </div>
@@ -311,10 +311,10 @@ nav .links a.live{color:#fff;border:1px solid var(--gold);border-radius:999px;pa
 <section id="fleet">
   <div class="wrap">
     <p class="ey reveal">One more thing the day shows</p>
-    <h2 class="big reveal">The double-deckers<br><span>run closest to time.</span></h2>
-    <p class="lede reveal">Share of departures 5+ minutes late, by type of bus. <b>This is an association, not a cause:</b> the routes each type runs are not the same, and that is not controlled for here.</p>
-    <div class="chart reveal" id="ch-type" role="img" aria-label="Share of departures five or more minutes late by bus type."></div>
-    <p class="src reveal">Read from the Dataiku flow: punctuality_by_bus_type, types with 2,000 or more departures.</p>
+    <h2 class="big reveal">Double-decker buses<br><span>are late least often.</span></h2>
+    <p class="lede reveal">The share of buses leaving 5 or more minutes late, by type of bus. <b>The two go together, but this does not show that one causes the other:</b> each type runs on different routes, and we have not corrected for that here.</p>
+    <div class="chart reveal" id="ch-type" role="img" aria-label="Share of buses leaving five or more minutes late, by type of bus."></div>
+    <p class="src reveal">Read from the Dataiku Flow: punctuality_by_bus_type. Only bus types with 2,000 or more departures.</p>
     <span class="chip cm reveal">Measured on the real day</span>
   </div>
 </section>
@@ -323,9 +323,9 @@ nav .links a.live{color:#fff;border:1px solid var(--gold);border-radius:999px;pa
   <div class="wrap">
     <p class="ey reveal">How it's built</p>
     <h2 class="big reveal">Inside Dataiku.<br><span>Where RTA can run it.</span></h2>
-    <p class="lede reveal">Seventeen steps in five zones: eleven visual recipes and six short Python recipes. One rebuild from RTA's raw tables takes <b>131 seconds</b>. The web app's tabs carry the same names as the zones.</p>
+    <p class="lede reveal">Seventeen steps in five zones: eleven visual recipes and six short Python recipes. Rebuilding it all from RTA's raw tables takes <b>131 seconds</b>. The tabs in the web app have the same names as the zones.</p>
     <div class="grid reveal">
-      <div class="card"><p class="k">Zone 1</p><h3>Passenger demand</h3><p>Who boards, where, and when.</p><ul><li>count_taps</li><li>demand_by_hour</li><li>demand_by_route_hour</li><li>demand_by_stop</li></ul></div>
+      <div class="card"><p class="k">Zone 1</p><h3>Passenger demand</h3><p>Who gets on, where, and when?</p><ul><li>count_taps</li><li>demand_by_hour</li><li>demand_by_route_hour</li><li>demand_by_stop</li></ul></div>
       <div class="card"><p class="k">Zone 2</p><h3>Service reliability</h3><p>Does the bus leave on time?</p><ul><li>clean_running_time</li><li>punctuality_by_hour</li><li>punctuality_by_route_hour</li><li>punctuality_by_bus_type</li></ul></div>
       <div class="card"><p class="k">Zone 3</p><h3>Supply and capacity</h3><p>Were enough buses sent?</p><ul><li>buses_needed_rule</li><li>supply_status_by_hour</li></ul></div>
       <div class="card"><p class="k">Zone 4</p><h3>Forecast</h3><p>How long will each trip take?</p><ul><li>build_trip_table</li><li>forecast_running_time</li><li>running_time_bands</li><li>running_time_ledger_by_hour</li></ul></div>
@@ -337,24 +337,24 @@ nav .links a.live{color:#fff;border:1px solid var(--gold);border-radius:999px;pa
 <section>
   <div class="wrap">
     <p class="ey reveal">Who uses it</p>
-    <h2 class="big reveal">A planner.<br><span>Every timetable change.</span></h2>
-    <p class="lede reveal">RTA changes timetables every one to two months and routes four times a year. Each night adds a day of records. Before each change, a planner opens the worklist, sees where the evening runs long, and decides how much time to give it. <b>Boardings, never people "waiting".</b> Nothing about one card, one driver or one vehicle is shown.</p>
+    <h2 class="big reveal">The planner.<br><span>At every timetable change.</span></h2>
+    <p class="lede reveal">RTA changes timetables every one to two months, and routes four times a year. Each night adds one more day of records. Before each change, the planner opens the list, sees where evening trips run long, and decides how much time to add. <b>We count people getting on, never people "waiting".</b> We never show anything about one card, one driver or one bus.</p>
   </div>
 </section>
 
 <section class="ask">
   <div class="wrap">
-    <h2 class="big reveal">Give the evening<br>its time.</h2>
-    <p class="lede reveal">About <b>244 bus hours</b> of extra running time from 16:00 to 18:59 would cover 85 trips in 100. About 630 across the whole day.</p>
-    <p class="reveal" style="margin-top:40px"><a class="btn" id="live" href="https://dss-8a0eac1b-a0da2b15-dku.eu-west-2.app.dataiku.io/projects/INSIYAB/webapps/kvDViy2_insiyab/view" target="_blank" rel="noopener">Now see it live in Dataiku</a></p>
-    <p class="reveal" style="margin-top:14px;font-size:13px;opacity:.75">Opens the planner's web app on the real day. It asks for a Dataiku sign-in.</p>
+    <h2 class="big reveal">Give the evening<br>the time it needs.</h2>
+    <p class="lede reveal">About <b>244 hours of bus time</b> added between 4 pm and 7 pm would be enough for 85 trips out of 100. About 630 across the whole day.</p>
+    <p class="reveal" style="margin-top:40px"><a class="btn" id="live" href="https://dss-8a0eac1b-a0da2b15-dku.eu-west-2.app.dataiku.io/projects/INSIYAB/webapps/kvDViy2_insiyab/view" target="_blank" rel="noopener">See it live in Dataiku</a></p>
+    <p class="reveal" style="margin-top:14px;font-size:13px;opacity:.75">Opens the planner's app, with the real day in it. You need a Dataiku sign-in.</p>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
     <span>Insiyab · RTA Future Move Hackathon, with Dataiku</span>
-    <span>Data: one service day, 15 December 2025, provided by RTA. Illustrations are labelled.</span>
+    <span>Data: one day, 15 December 2025, from RTA. Illustrations are labelled.</span>
   </div>
 </footer>
 
@@ -369,7 +369,7 @@ board:[[4,1845],[5,9875],[6,29223],[7,45131],[8,48724],[9,34524],[10,23149],[11,
 ledger:[[5,4.3],[6,48.6],[7,40.4],[8,36.8],[9,27.5],[10,20.8],[11,12.1],[12,12.1],[13,18.8],[14,21.4],[15,30.9],[16,76.8],[17,92.4],[18,74.8],[19,45.2],[20,29.1],[21,20.7],[22,9.1],[23,3.9],[24,1.9],[25,1.5],[26,0.8]],
 work:[["310",18,10,67.3,96.4,104.4,37.2],["F07",6,5,72,134.2,137.5,65.5],["320",17,5,87.5,142.8,152,64.5],["320",18,6,92,129.3,136.3,44.3],["320",16,5,78,101.3,120.4,42.4],["F19A",17,6,54.8,74.8,80.5,25.8],["X22",19,5,87,109.5,117.2,30.2],["310",16,7,70.5,68.8,92,21.5]],
 type:[["Double-decker",13.2,13096],["Standard",24.5,202976],["Articulated",25,18378],["Midi",27.5,18243],["Coach",29.4,4599]],
-acc:[["RTA's timetable",8.25,12.57,10.5],["Best simple rule",7.42,11.62,9.3],["The model",6.97,10.76,9.0]]
+acc:[["RTA's timetable",8.25,12.57,10.5],["Best simple guess",7.42,11.62,9.3],["The model",6.97,10.76,9.0]]
 };
 (function(){
 const NS='http://www.w3.org/2000/svg',RED='#E21F26',SEA='#0E5A73',SANDG='#D8CBB2',MUTED='#6F6350',LINE='#E4D9C4',INK='#1E1A16';
@@ -401,19 +401,19 @@ const txt=(svg,x,y,s,o)=>svg.appendChild(el('text',Object.assign({x,y,'font-size
 // 2. extra bus hours by hour
 (function(){const W=1080,H=340,L=56,Rr=16,T=28,B=40,svg=frame('ch-ledger',W,H);const iw=(W-L-Rr)/DATA.ledger.length,ih=H-T-B,m=100;
  [0,50,100].forEach(v=>{const y=T+ih-(v/m)*ih;svg.appendChild(el('line',{x1:L,x2:W-Rr,y1:y,y2:y,stroke:LINE}));txt(svg,L-8,y+4,String(v),{'text-anchor':'end'})});
- txt(svg,L,14,'bus hours');
+ txt(svg,L,14,'hours of bus time');
  DATA.ledger.forEach((r,i)=>{const h=(r[1]/m)*ih,hot=r[0]>=16&&r[0]<=18;svg.appendChild(el('rect',{x:L+i*iw+3,y:T+ih-h,width:iw-6,height:h,rx:4,fill:hot?RED:SANDG}));if(hot)txt(svg,L+i*iw+iw/2,T+ih-h-8,r[1].toFixed(0),{'text-anchor':'middle',fill:RED,'font-weight':700,'font-size':15});if(r[0]%3===0||hot)txt(svg,L+i*iw+iw/2,H-14,hh(r[0]),{'text-anchor':'middle'})});
 })();
 
 // 3. the worklist
 (function(){const t=document.getElementById('tb-work');
- t.innerHTML='<thead><tr><th>Route</th><th>Hour</th><th>Trips</th><th>Planned, min</th><th>Middle trip, min</th><th>Covers 85 in 100, min</th><th>Add, min</th></tr></thead><tbody>'+
+ t.innerHTML='<thead><tr><th>Route</th><th>Hour</th><th>Trips</th><th>Planned, min</th><th>Middle trip, min</th><th>Enough for 85 of 100 trips, min</th><th>Add, min</th></tr></thead><tbody>'+
  DATA.work.map(r=>'<tr><td class="rt">'+r[0]+'</td><td>'+hh(r[1])+'</td><td>'+r[2]+'</td><td>'+r[3].toFixed(1)+'</td><td>'+r[4].toFixed(1)+'</td><td>'+r[5].toFixed(1)+'</td><td class="add">+'+r[6].toFixed(1)+'</td></tr>').join('')+'</tbody>'})();
 
 // 4. accuracy table
 (function(){const t=document.getElementById('tb-acc');
- t.innerHTML='<thead><tr><th>Method, 2,043 evening trips</th><th>MAE, min</th><th>RMSE, min</th><th>MAPE</th><th>Against the timetable</th></tr></thead><tbody>'+
- DATA.acc.map((r,i)=>'<tr><td class="rt">'+r[0]+'</td><td>'+r[1].toFixed(2)+'</td><td>'+r[2].toFixed(2)+'</td><td>'+r[3].toFixed(1)+'%</td><td>'+(i?Math.round((1-r[1]/DATA.acc[0][1])*100)+'% closer':'the yardstick')+'</td></tr>').join('')+'</tbody>'})();
+ t.innerHTML='<thead><tr><th>Method, 2,043 evening trips</th><th>MAE (average miss), min</th><th>RMSE (average miss, with big misses counted more), min</th><th>MAPE (average miss as a share of the real value)</th><th>Against the timetable</th></tr></thead><tbody>'+
+ DATA.acc.map((r,i)=>'<tr><td class="rt">'+r[0]+'</td><td>'+r[1].toFixed(2)+'</td><td>'+r[2].toFixed(2)+'</td><td>'+r[3].toFixed(1)+'%</td><td>'+(i?Math.round((1-r[1]/DATA.acc[0][1])*100)+'% closer':'what we compare with')+'</td></tr>').join('')+'</tbody>'})();
 
 // 5. bus types
 (function(){const W=1080,rowH=52,L=170,Rr=90,H=DATA.type.length*rowH+10,svg=frame('ch-type',W,H),m=35;
@@ -517,11 +517,11 @@ const bg=new THREE.BoxGeometry(0.9,1,0.9);bg.translate(0,0.5,0);
 const LB=document.getElementById('lbls');const labels=[];
 function L(t,e,x,y,z){const d=document.createElement('div');d.className='lbl';d.innerHTML=t;LB.appendChild(d);labels.push({d,e,v:new THREE.Vector3(x,y,z)})}
 L('One of 1,071 buses',0,0,1.75,0);
-L('<b>16%</b> · 07:00',1,-1.3,1.45,0);L('<b class="r">47%</b> · 19:00',1,1.3,1.45,0);
-L('<span class="s">Timetable: 67 min</span>',2,(30-106)*K,1.2,-0.5);L('<span class="r">Took 96 min</span>',2,(48-106)*K,0.55,0.5);L('<b class="r">13 min late</b>',2,(89-106)*K,HT+0.75,0.5);
+L('<b>16%</b> · 7 am',1,-1.3,1.45,0);L('<b class="r">47%</b> · 7 pm',1,1.3,1.45,0);
+L('<span class="s">Timetable: 67 min</span>',2,(30-106)*K,1.2,-0.5);L('<span class="r">Took 96 min</span>',2,(48-106)*K,0.55,0.5);L('<b class="r">Next trip 13 min late</b>',2,(89-106)*K,HT+0.75,0.5);
 L('<b>870 of 936</b> late starts',3,0,0.6,-1.7);
-L('<b class="r">118 short</b> at 18:00 · <span class="s">2 with room</span>',4,0,2.1,0);
-L('8.25 min · timetable',5,-1.5,8.25*0.3+0.45,0);L('7.42 · simple rule',5,0,7.42*0.3+0.45,0);L('<b class="s">6.97 · the model</b>',5,1.5,6.97*0.3+0.45,0);
+L('<b class="r">118 short of buses</b> at 6 pm · <span class="s">2 with room</span>',4,0,2.1,0);
+L('8.25 min · timetable',5,-1.5,8.25*0.3+0.45,0);L('7.42 · simple guess',5,0,7.42*0.3+0.45,0);L('<b class="s">6.97 · the model</b>',5,1.5,6.97*0.3+0.45,0);
 
 // scroll drives the descent
 const caps=[...document.querySelectorAll('.cap')],hint=document.getElementById('hint'),prog=document.getElementById('prog');
