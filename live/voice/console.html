@@ -118,6 +118,16 @@ body { display: flex; flex-direction: column; padding: var(--gap); min-height: 1
 /* options list in idle state */
 #options-list { font-size: 0.85rem; color: var(--muted); margin-top: 0.5rem; }
 #options-list span { display: block; }
+#options-list { color: var(--ink); }
+#options-list .opt { display: grid; grid-template-columns: 2.5rem 1fr auto; gap: 0.25rem 1rem; padding: 1rem 0; border-top: 2px solid var(--ink); }
+#options-list .opt .k { font-size: 1.6rem; font-weight: 800; grid-row: 1 / span 2; }
+#options-list .opt .nm { font-size: 1.05rem; font-weight: 700; }
+#options-list .opt .fig { font-size: 1.5rem; font-weight: 800; text-align: right; }
+#options-list .opt .fig.less { color: var(--flow); } #options-list .opt .fig.more { color: var(--over); }
+#options-list .opt dl { grid-column: 2 / span 2; display: grid; grid-template-columns: 9rem 1fr; gap: 0.2rem 1rem; margin: 0.4rem 0 0; font-size: 0.9rem; }
+#options-list .opt dt { font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.72rem; padding-top: 0.15rem; }
+#options-list .opt dd { margin: 0; }
+#options-list .sim { color: var(--sim); font-weight: 700; font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; margin-top: 0.5rem; }
 header{margin:8px 0 24px}header h1{font-size:clamp(28px,4vw,44px);line-height:1.15;margin:8px 0}header p{font-size:16px;color:var(--muted)}
 .connection{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:24px}.connection input{flex:1;min-width:200px}.connection input,.connection button{font:inherit;padding:10px 14px;min-height:44px;border:1px solid var(--ink)}.connection button{background:var(--flow);color:white;cursor:pointer}.connection p{flex-basis:100%;font-weight:600}.phases{display:flex;list-style:none;gap:20px;margin-bottom:24px;flex-wrap:wrap}.phases li{padding:10px 0;border-bottom:3px solid transparent}.phases .active{border-color:var(--flow);font-weight:700}.staff-card{min-width:0;overflow-wrap:anywhere}.staff-card h2{font-size:14px}.staff-card .report-text{font-size:18px}.ack-pill{border-radius:0;min-height:44px;padding:10px}.source-label{line-height:1.5}#status-bar{gap:20px;flex-wrap:wrap}#phase{font-size:16px;letter-spacing:0;text-transform:none}#phase.done{color:var(--ink)}#drill-banner{letter-spacing:.05em}
 @media(max-width:800px){body{--gap:16px}#staff-row{grid-template-columns:1fr 1fr}.connection label{flex-basis:100%}.phases{gap:8px;font-size:14px}#drill-banner{font-size:12px}#decision .decision-text{font-size:24px}}
@@ -241,9 +251,16 @@ header{margin:8px 0 24px}header h1{font-size:clamp(28px,4vw,44px);line-height:1.
       if (inc.options && inc.options.length) {
         const el = document.getElementById('options-list');
         if (el) {
-          el.innerHTML = inc.options.map(function (o) {
-            return '<span>' + escHtml(o.key) + ': ' + escHtml(o.say) + '</span>';
-          }).join('');
+          el.innerHTML = inc.options.map(function (o, i) {
+            if (!o.impact) return '<span>' + escHtml(o.key) + ': ' + escHtml(o.say) + '</span>';
+            var cls = o.impact.change_pct < 0 ? 'less' : (o.impact.change_pct > 0 ? 'more' : '');
+            return '<div class="opt"><div class="k">' + 'ABC'.charAt(i) + '</div><div class="nm">' + escHtml(o.say) + '</div>' +
+              '<div class="fig ' + cls + '">' + escHtml(o.impact.headline) + '</div><dl>' +
+              '<dt>Who it helps</dt><dd>' + escHtml(o.who_it_helps) + '</dd>' +
+              '<dt>What it costs</dt><dd>' + escHtml(o.what_it_costs) + '</dd>' +
+              '<dt>Who decides</dt><dd>' + escHtml(o.approver) + '. Insiyab advises; it does not instruct anyone.</dd>' +
+              '<dt>How worked out</dt><dd>' + escHtml(o.how_worked_out) + '</dd></dl></div>';
+          }).join('') + '<div class="sim">Simulated drill. Nothing is sent to RTA.</div>';
         }
       }
     }

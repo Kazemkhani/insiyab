@@ -42,6 +42,9 @@ SUITES=(
   tests/test_engine.py
   tests/test_notebook.py
   tests/test_real_formats.py
+  tests/test_season.py
+  tests/test_congestion.py
+  tests/test_events.py
   live/tests/run.sh
   web/tests/run.sh
   rider/tests/run.sh
