@@ -115,14 +115,14 @@ def _read(name):
     try:
         df = dataiku.Dataset(name).get_dataframe()
     except Exception as exc:
-        return None, f"Dataset '{name}' could not be read: {exc}"
+        return None, f"The table '{name}' could not be read: {exc}"
     if df is None or df.empty:
-        return None, f"Dataset '{name}' is empty."
+        return None, f"The table '{name}' is empty."
     missing = [c for c in cols if c not in df.columns]
     if missing:
         return None, (
-            f"Dataset '{name}' is missing expected columns: {missing}. "
-            f"Present columns: {list(df.columns)}"
+            f"The table '{name}' is missing columns it needs: {missing}. "
+            f"Columns it has: {list(df.columns)}"
         )
     sub = df[cols].copy()
     for col in cols:
@@ -300,7 +300,7 @@ def running_time_forecast_route():
     route = request.args.get("route", "")
     if not route or route not in known:
         return _err(
-            f"Unknown route {route!r}. Pass ?route=<route> with one of: "
+            f"Route {route!r} is not in the forecast table. Routes it has include: "
             + ", ".join(sorted(known)[:10])
         )
 

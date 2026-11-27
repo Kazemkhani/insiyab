@@ -760,7 +760,7 @@ def run_all_tests():
             focal_text = page.evaluate("(document.getElementById('wl-hl-num') || {}).parentElement ? document.getElementById('wl-hl-num').parentElement.innerText : ''")
             check(
                 vname + "/worklist/focal-number-not-empty",
-                "bus hours" in focal_text,
+                "hours of bus time" in focal_text,
                 repr(focal_text[:60]),
             )
 
@@ -795,7 +795,7 @@ def run_all_tests():
             draft_text = page.evaluate("(document.getElementById('wl-draft-text') || {}).innerText || ''")
             check(
                 vname + "/worklist/draft-total-has-content",
-                "accepted" in draft_text.lower() and "bus hours" in draft_text.lower(),
+                "accepted" in draft_text.lower() and "hours of bus time" in draft_text.lower(),
                 repr(draft_text[:80]),
             )
 

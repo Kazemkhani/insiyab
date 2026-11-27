@@ -9,26 +9,26 @@
   <div id="nav-bar">
     <span id="nav-brand">Insiyab<span>.</span></span>
     <!-- Tab navigation — numbered so the pitch order is obvious -->
-    <nav id="tab-bar" role="tablist" aria-label="Analysis tabs">
+    <nav id="tab-bar" role="tablist" aria-label="Tabs">
       <button class="tab-btn active" role="tab" aria-selected="true"
               aria-controls="panel-day" id="tbtn-day" data-tab="day">
         1 The day
       </button>
       <button class="tab-btn" role="tab" aria-selected="false"
               aria-controls="panel-worklist" id="tbtn-worklist" data-tab="worklist">
-        2 Planner's worklist
+        2 The planner's list
       </button>
       <button class="tab-btn" role="tab" aria-selected="false"
               aria-controls="panel-demand" id="tbtn-demand" data-tab="demand">
-        3 Passenger demand
+        3 Who travels
       </button>
       <button class="tab-btn" role="tab" aria-selected="false"
               aria-controls="panel-reliability" id="tbtn-reliability" data-tab="reliability">
-        4 Service reliability
+        4 On time or late
       </button>
       <button class="tab-btn" role="tab" aria-selected="false"
               aria-controls="panel-supply" id="tbtn-supply" data-tab="supply">
-        5 Supply and capacity
+        5 Enough buses
       </button>
       <button class="tab-btn" role="tab" aria-selected="false"
               aria-controls="panel-forecast" id="tbtn-forecast" data-tab="forecast">
@@ -36,7 +36,7 @@
       </button>
       <button class="tab-btn" role="tab" aria-selected="false"
               aria-controls="panel-whatif" id="tbtn-whatif" data-tab="whatif">
-        7 What if
+        7 Add a bus
       </button>
       <button class="tab-btn" role="tab" aria-selected="false"
               aria-controls="panel-build" id="tbtn-build" data-tab="build">
@@ -44,7 +44,7 @@
       </button>
     </nav>
     <button id="presenter-btn" type="button" aria-pressed="false"
-            title="Toggle presenter notes (P)">
+            title="Show or hide the presenter's notes (key P)">
       Presenter notes
     </button>
   </div>
@@ -53,38 +53,38 @@
   <section class="panel active" role="tabpanel"
            id="panel-day" aria-labelledby="tbtn-day">
 
-    <p class="tab-eyebrow">Step 1 of 8 · The summary</p>
-    <h2 class="tab-hl">Same crowd.<br><span class="hl2">Different clock.</span></h2>
+    <p class="tab-eyebrow">Step 1 of 8 · One real day: Monday 15 December 2025</p>
+    <h2 class="tab-hl">Why are evening buses late?<br><span class="hl2">Not the crowd. That is the same.</span></h2>
 
     <!-- Four figures from demand_by_hour and punctuality_by_hour (filled by JS) -->
     <div class="stat-row-top" id="day-stats-top">
-      <div class="stat-fig"><b id="day-b8">…</b><span>boardings in the 08:00 hour</span></div>
-      <div class="stat-fig"><b id="day-l8">…</b><span>departures 5+ min late at 08:00</span></div>
-      <div class="stat-fig"><b id="day-b18">…</b><span>boardings in the 18:00 hour</span></div>
-      <div class="stat-fig"><b id="day-l18" class="red">…</b><span>departures 5+ min late at 18:00</span></div>
+      <div class="stat-fig"><b id="day-b8">…</b><span>people got on, 8 to 9 am</span></div>
+      <div class="stat-fig"><b id="day-l8">…</b><span>of buses left 5 or more minutes late, 8 to 9 am</span></div>
+      <div class="stat-fig"><b id="day-b18">…</b><span>people got on, 6 to 7 pm</span></div>
+      <div class="stat-fig"><b id="day-l18" class="red">…</b><span>of buses left 5 or more minutes late, 6 to 7 pm</span></div>
     </div>
 
     <!-- Focal: dual-axis chart -->
     <div class="tab-focal">
-      <div id="day-chart" class="chart-wrap" aria-label="Lateness and boardings by hour of day">
+      <div id="day-chart" class="chart-wrap" aria-label="Late buses and people getting on, hour by hour">
         <div class="skel-chart"></div>
       </div>
       <div class="chart-key">
-        <span><i style="background:#E21F26"></i>Departures 5+ min late (left axis)</span>
-        <span><i style="background:#D8CBB2"></i>Boardings (right axis)</span>
+        <span><i style="background:#E21F26"></i>Buses leaving 5 or more minutes late (scale on the left)</span>
+        <span><i style="background:#D8CBB2"></i>People getting on (scale on the right)</span>
       </div>
-      <p class="source-line" id="day-src-line">from demand_by_hour and punctuality_by_hour · lateness line shown only for hours with 500 or more recorded departures</p>
+      <p class="source-line" id="day-src-line">From the tables demand_by_hour and punctuality_by_hour. The red line shows only hours with 500 or more bus departures.</p>
     </div>
 
     <!-- Detail section -->
     <div class="tab-detail">
-      <p class="detail-heading">The detail</p>
+      <p class="detail-heading">More detail</p>
 
       <p id="day-why" class="caption" style="max-width:720px;margin-bottom:16px"></p>
 
       <p id="day-worklist-link" class="caption" style="display:none">
         What to do about it:
-        <button class="link-btn" onclick="switchTab('worklist')" type="button">the Planner's worklist</button>
+        <button class="link-btn" onclick="switchTab('worklist')" type="button">the planner's list</button>
       </p>
     </div>
 
@@ -94,10 +94,10 @@
   <section class="panel" role="tabpanel"
            id="panel-worklist" aria-labelledby="tbtn-worklist">
 
-    <p class="tab-eyebrow">Step 2 of 8 · Flow zone: Forecast</p>
+    <p class="tab-eyebrow">Step 2 of 8 · For the planner, who writes the timetable · Flow zone: Forecast</p>
     <h2 class="tab-hl" id="hl-worklist">
-      <span class="hl-num" id="wl-hl-num">…</span> bus hours.<br>
-      <span class="hl2">Three hours of the day.</span>
+      Which routes need more time?<br>
+      <span class="hl2"><span class="hl-num" id="wl-hl-num">…</span> hours of bus time, 4 to 7 pm.</span>
     </h2>
 
     <!-- Focal: focal number + top-5 worklist rows -->
@@ -106,15 +106,15 @@
         <div class="skel-line" style="width:260px;height:52px"></div>
       </div>
       <div class="wl-controls" style="margin:16px 0 8px">
-        <label for="wl-band-sel">Hour band</label>
+        <label for="wl-band-sel">Hours</label>
         <select id="wl-band-sel">
           <option value="pm" selected>16:00 to 18:59</option>
           <option value="am">06:00 to 09:59</option>
-          <option value="late">19:00 on</option>
+          <option value="late">19:00 and later</option>
           <option value="all">All day</option>
         </select>
         <label for="wl-route-search">Route</label>
-        <input id="wl-route-search" type="search" placeholder="e.g. T01" style="width:100px">
+        <input id="wl-route-search" type="search" placeholder="like T01" style="width:100px">
       </div>
       <div id="wl-table-wrap" class="table-scroll">
         <div class="skel-table"></div>
@@ -122,34 +122,34 @@
       <!-- Running total / draft -->
       <div id="wl-draft-total" class="wl-draft-total" aria-live="polite" hidden>
         <span class="wl-draft-label">DRAFT · NOT SAVED</span>
-        <span id="wl-draft-text">Accepted: 0 changes, adding 0.0 bus hours</span>
+        <span id="wl-draft-text">Accepted: 0 changes, adding 0.0 hours of bus time</span>
         <button id="wl-copy-btn" type="button" class="wl-copy-btn">Copy the accepted list</button>
       </div>
     </div>
 
     <!-- Detail section -->
     <div class="tab-detail">
-      <p class="detail-heading">The detail</p>
+      <p class="detail-heading">More detail</p>
 
       <!-- Ledger bar chart -->
-      <h3 style="font-size:var(--sz14);font-weight:700;margin-bottom:8px">Extra bus hours needed by hour of day</h3>
+      <h3 style="font-size:var(--sz14);font-weight:700;margin-bottom:8px">Extra hours of bus time needed, hour by hour</h3>
       <div id="wl-ledger-chart" class="chart-wrap">
         <div class="skel-chart"></div>
       </div>
-      <p class="source-line">from running_time_ledger_by_hour</p>
+      <p class="source-line">From the table running_time_ledger_by_hour</p>
 
       <!-- How this runs -->
       <div class="wl-howruns" style="margin-top:24px">
-        <h3>How this runs</h3>
+        <h3>How it runs</h3>
         <ul class="wl-howruns-list">
-          <li><strong>What goes in each night:</strong> the day's nol card taps and vehicle running times; nothing new to measure, only new records.</li>
-          <li><strong>What is rebuilt:</strong> the Flow's zones, by a nightly scenario in Dataiku; each zone re-reads all data to date.</li>
-          <li><strong>What comes out:</strong> this list and the forecast it rests on, ready for the next timetable review.</li>
+          <li><strong>What goes in each night:</strong> the day's nol card taps and the real trip times of the buses. Nothing new has to be measured. Only new records are added.</li>
+          <li><strong>What is rebuilt:</strong> every zone of the Flow, by a nightly job in Dataiku (a scenario). Each zone reads all the data so far.</li>
+          <li><strong>What comes out:</strong> this list, and the forecast behind it, ready for the next timetable change.</li>
         </ul>
         <p class="caption" style="margin-top:8px">
           <strong>What it does not do:</strong>
-          it does not change a route, it does not act by itself,
-          and it rests on one day's data until more days are added.
+          it does not change a route. It does nothing by itself: the planner decides.
+          It uses one day of data until more days are added.
         </p>
       </div>
     </div>
@@ -162,43 +162,43 @@
 
     <p class="tab-eyebrow">Step 3 of 8 · Flow zone: Passenger demand</p>
     <h2 class="tab-hl">
-      Two peaks,<br>
-      <span class="hl2"><span class="hl-num" id="dem-hl-b8">…</span> and <span class="hl-num" id="dem-hl-b18">…</span> boardings an hour.</span>
+      When do most people get on?<br>
+      <span class="hl2"><span class="hl-num" id="dem-hl-b8">…</span> at 8 am, <span class="hl-num" id="dem-hl-b18">…</span> at 6 pm.</span>
     </h2>
 
     <!-- Focal: demand by hour chart -->
     <div class="tab-focal">
-      <div id="demand-hour-chart" class="chart-wrap" aria-label="Boardings by hour">
+      <div id="demand-hour-chart" class="chart-wrap" aria-label="People getting on, by hour">
         <div class="skel-chart"></div>
       </div>
-      <p class="source-line">from demand_by_hour</p>
+      <p class="source-line">From the table demand_by_hour</p>
     </div>
 
     <!-- Detail section -->
     <div class="tab-detail">
-      <p class="detail-heading">The detail</p>
+      <p class="detail-heading">More detail</p>
       <p class="caption" style="margin-bottom:16px">
-        "Boardings" are passengers recorded boarding a bus using their nol card.
+        We count a person getting on when they tap their nol card on the bus.
         Nobody counted people waiting at stops.
       </p>
       <div class="two-col">
         <div>
           <h3 style="font-size:var(--sz14);font-weight:700;margin-bottom:8px">15 busiest stops</h3>
-          <p class="source-line" style="margin-bottom:8px">from demand_by_stop</p>
+          <p class="source-line" style="margin-bottom:8px">From the table demand_by_stop</p>
           <div id="demand-stops"></div>
         </div>
         <div>
-          <h3 style="font-size:var(--sz14);font-weight:700;margin-bottom:8px">Route detail</h3>
+          <h3 style="font-size:var(--sz14);font-weight:700;margin-bottom:8px">One route, hour by hour</h3>
           <div class="ctrl-row">
             <div class="ctrl-group">
               <label for="demand-route-sel">Route</label>
-              <select id="demand-route-sel" aria-label="Select route">
-                <option value="">pick a route</option>
+              <select id="demand-route-sel" aria-label="Pick a route">
+                <option value="">Pick a route</option>
               </select>
             </div>
           </div>
           <div id="demand-route-chart" class="chart-wrap">
-            <p class="note">Select a route above.</p>
+            <p class="note">Pick a route above.</p>
           </div>
         </div>
       </div>
@@ -211,7 +211,7 @@
            id="panel-reliability" aria-labelledby="tbtn-reliability">
 
     <p class="tab-eyebrow">Step 4 of 8 · Flow zone: Service reliability</p>
-    <h2 class="tab-hl">The evening is red<br><span class="hl2">across the network.</span></h2>
+    <h2 class="tab-hl">Do buses leave on time?<br><span class="hl2">Evenings run late across the city.</span></h2>
 
     <!-- Focal: heatmap grid with hour axis and colour key -->
     <div class="tab-focal">
@@ -219,30 +219,31 @@
         <div class="skel-chart" style="height:280px"></div>
       </div>
       <div class="chart-key" style="margin-top:8px">
-        <span><i style="background:#E21F26"></i>40%+ late</span>
-        <span><i style="background:#E87E82"></i>20–40% late</span>
-        <span><i style="background:#F5C4C6"></i>10–20% late</span>
+        <span><i style="background:#E21F26"></i>40% or more late</span>
+        <span><i style="background:#E87E82"></i>20 to 40% late</span>
+        <span><i style="background:#F5C4C6"></i>10 to 20% late</span>
         <span><i style="background:#D8CBB2"></i>Under 10% late</span>
-        <span><i style="background:#E4D9C4"></i>Under 20 departures</span>
+        <span><i style="background:#E4D9C4"></i>Fewer than 20 departures</span>
       </div>
-      <p class="source-line">from punctuality_by_route_hour · cells with fewer than 20 departures shown in grey</p>
+      <p class="source-line">Each row is a route and each square is an hour. The redder the square, the more buses left 5 or more minutes late. Grey: fewer than 20 departures. From the table punctuality_by_route_hour.</p>
     </div>
 
     <!-- Detail section -->
     <div class="tab-detail">
-      <p class="detail-heading">The detail</p>
+      <p class="detail-heading">More detail</p>
       <div class="two-col">
         <div>
-          <h3 style="font-size:var(--sz14);font-weight:700;margin-bottom:8px">Worst route-hours (20+ departures)</h3>
+          <h3 style="font-size:var(--sz14);font-weight:700;margin-bottom:8px">Most often late, by route and hour (20 or more departures)</h3>
           <div id="reliability-ranklist"></div>
         </div>
         <div>
-          <h3 style="font-size:var(--sz14);font-weight:700;margin-bottom:4px">Lateness by bus type</h3>
+          <h3 style="font-size:var(--sz14);font-weight:700;margin-bottom:4px">Late buses, by type of bus</h3>
           <p class="caption" style="margin-bottom:8px">
-            Routes are not controlled for; this is an association, not a cause.
+            Each type of bus runs on different routes, and this does not allow for that.
+            It shows that the two go together. It does not show that the type of bus is the cause.
           </p>
           <div id="reliability-bustype"></div>
-          <p class="source-line">from punctuality_by_bus_type</p>
+          <p class="source-line">From the table punctuality_by_bus_type</p>
         </div>
       </div>
     </div>
@@ -255,42 +256,43 @@
 
     <p class="tab-eyebrow">Step 5 of 8 · Flow zone: Supply and capacity</p>
     <h2 class="tab-hl">
-      <span class="hl-num" id="sup-hl-n">…</span> routes short at 18:00,<br>
-      <span class="hl2">by RTA's own rule of thumb.</span>
+      Were enough buses sent at 6 pm?<br>
+      <span class="hl2"><span class="hl-num" id="sup-hl-n">…</span> routes short, by RTA's quick rule.</span>
     </h2>
 
     <!-- Focal: status chart -->
     <div class="tab-focal">
-      <div id="supply-status-chart" class="chart-wrap" aria-label="Route status by hour">
+      <div id="supply-status-chart" class="chart-wrap" aria-label="Routes by how full their buses were, hour by hour">
         <div class="skel-chart"></div>
       </div>
       <div id="supply-legend" style="margin-top:8px;display:flex;flex-wrap:wrap;gap:12px;font-size:var(--sz12);color:var(--muted)"></div>
-      <p class="source-line">from supply_status_by_hour</p>
+      <p class="source-line">From the table supply_status_by_hour</p>
     </div>
 
     <!-- Detail section -->
     <div class="tab-detail">
-      <p class="detail-heading">The detail</p>
+      <p class="detail-heading">More detail</p>
 
       <p class="caption" style="max-width:720px;margin-bottom:16px">
-        RTA's planning rule: passengers boarding in the hour divided by what one bus
-        carries gives the buses needed. Buses short = buses needed minus buses that ran.
-        The rule counts every boarding against a seat so it leans high; a standing-room
-        figure would show fewer short. The same rule finds a similar shortfall in the
-        morning peak too; the morning copes because timetable slack absorbs it.
+        RTA's quick rule: take the people who got on in the hour, and divide by what one bus
+        carries. That gives the buses needed. Buses short = buses needed minus buses that ran.
+        The rule gives every person a seat, so it tends to ask for too many buses. If standing
+        room were counted too, fewer routes would be short. The same rule finds about the same
+        shortage in the morning peak too. The morning copes because spare time in the timetable
+        makes up for it.
       </p>
 
       <div class="ctrl-row">
         <div class="ctrl-group">
           <label for="supply-hour-sel">Hour</label>
-          <select id="supply-hour-sel" aria-label="Select hour to examine">
-            <option value="">pick an hour</option>
+          <select id="supply-hour-sel" aria-label="Pick an hour to look at">
+            <option value="">Pick an hour</option>
           </select>
         </div>
       </div>
       <p id="supply-lead-sentence" class="caption" style="margin-bottom:16px"></p>
       <div id="supply-hour-detail">
-        <p class="note">Select an hour to see the route breakdown.</p>
+        <p class="note">Pick an hour to see each route.</p>
       </div>
     </div>
 
@@ -300,61 +302,61 @@
   <section class="panel" role="tabpanel"
            id="panel-forecast" aria-labelledby="tbtn-forecast">
 
-    <p class="tab-eyebrow flow-zone-label">Step 6 of 8 · Flow zone: Forecast</p>
+    <p class="tab-eyebrow flow-zone-label">Step 6 of 8 · Flow zone: Forecast (a forecast is what we expect to happen, said ahead of time)</p>
     <h2 class="tab-hl">
-      <span class="hl-num" id="fc-hl-pct">…</span> per cent closer<br>
-      <span class="hl2">than the timetable.</span>
+      How long will the trip take?<br>
+      <span class="hl2"><span class="hl-num" id="fc-hl-pct">…</span>% closer than the timetable.</span>
     </h2>
 
     <!-- Focal: method comparison bar chart -->
     <div class="tab-focal">
-      <div id="fc-method-chart" class="chart-wrap" aria-label="Mean absolute error by method, evening band">
+      <div id="fc-method-chart" class="chart-wrap" aria-label="Average miss in minutes, for each way of guessing, 16:00 to 18:59">
         <div class="skel-chart"></div>
       </div>
-      <p class="source-line">from running_time_metrics · evening band 16:00 to 18:59</p>
+      <p class="source-line">Each bar is the average miss per trip, in minutes, on trips from 4 to 7 pm, which the model had not seen. A shorter bar is better. From the table running_time_metrics.</p>
     </div>
 
     <!-- Detail section -->
     <div class="tab-detail">
-      <p class="detail-heading">The detail</p>
+      <p class="detail-heading">More detail</p>
 
       <p id="fc-summary" class="caption" style="max-width:720px;margin-bottom:20px"></p>
 
-      <h3 style="font-size:var(--sz14);font-weight:700;margin-bottom:8px">All bands</h3>
+      <h3 style="font-size:var(--sz14);font-weight:700;margin-bottom:8px">How far off each way of guessing was</h3>
       <div id="fc-bands-table" class="table-scroll">
         <div class="skel-table"></div>
       </div>
-      <p class="source-line">from running_time_metrics</p>
+      <p class="source-line">From the table running_time_metrics</p>
 
-      <h3 style="font-size:var(--sz14);font-weight:700;margin:24px 0 8px">Where it helps: average miss by hour from 16:00</h3>
-      <div id="fc-hour-chart" class="chart-wrap" aria-label="Mean absolute error by hour">
+      <h3 style="font-size:var(--sz14);font-weight:700;margin:24px 0 8px">Where our model helps, and where it does not: average miss, hour by hour, from 4 pm</h3>
+      <div id="fc-hour-chart" class="chart-wrap" aria-label="Average miss in minutes, hour by hour">
         <div class="skel-chart"></div>
       </div>
       <div class="chart-key">
-        <span><i style="background:#D8CBB2"></i>RTA timetable</span>
-        <span><i style="background:#0E5A73"></i>The model</span>
+        <span><i style="background:#D8CBB2"></i>RTA's timetable</span>
+        <span><i style="background:#0E5A73"></i>Our model</span>
       </div>
-      <p class="source-line">from running_time_forecast (aggregated)</p>
+      <p class="source-line">From the table running_time_forecast, added up by hour</p>
 
       <h3 style="font-size:var(--sz14);font-weight:700;margin:24px 0 8px">One route, trip by trip</h3>
       <div class="ctrl-row">
         <div class="ctrl-group">
-          <label for="fc-route-sel">Route (evening)</label>
-          <select id="fc-route-sel" aria-label="Select route for trip-by-trip view">
+          <label for="fc-route-sel">Route (trips from 4 pm)</label>
+          <select id="fc-route-sel" aria-label="Pick a route to see it trip by trip">
             <option value="">Loading…</option>
           </select>
         </div>
       </div>
-      <div id="fc-trip-chart" class="chart-wrap" aria-label="Planned, actual and forecast minutes per trip">
+      <div id="fc-trip-chart" class="chart-wrap" aria-label="Planned, real and forecast trip time, trip by trip">
         <div class="skel-chart"></div>
       </div>
-      <p class="source-line">from running_time_forecast</p>
+      <p class="source-line">From the table running_time_forecast</p>
 
-      <h3 style="font-size:var(--sz14);font-weight:700;margin:24px 0 8px">What the model leans on</h3>
-      <div id="fc-drivers-chart" class="chart-wrap" aria-label="Feature importance">
+      <h3 style="font-size:var(--sz14);font-weight:700;margin:24px 0 8px">What our model learns most from</h3>
+      <div id="fc-drivers-chart" class="chart-wrap" aria-label="What our model learns most from">
         <div class="skel-chart"></div>
       </div>
-      <p class="source-line">from running_time_drivers</p>
+      <p class="source-line">The longer the bar, the more the model leans on it. From the table running_time_drivers.</p>
 
       <div id="fc-caveats" class="caveats-box">
         <div class="skel-line"></div>
@@ -362,19 +364,19 @@
 
       <!-- Planner view (optional dataset) -->
       <div id="fc-planner-wrap" hidden>
-        <h3 style="font-size:var(--sz14);font-weight:700;margin:24px 0 8px">What a planner would change</h3>
+        <h3 style="font-size:var(--sz14);font-weight:700;margin:24px 0 8px">What the planner would change: planned trip time against time enough for 85 trips out of 100</h3>
         <div class="ctrl-row">
           <div class="ctrl-group">
             <label for="fc-planner-route">Route</label>
-            <select id="fc-planner-route" aria-label="Select route for planner view">
+            <select id="fc-planner-route" aria-label="Pick a route for the planner's view">
               <option value="">Loading…</option>
             </select>
           </div>
         </div>
-        <div id="fc-planner-chart" class="chart-wrap" aria-label="Planned vs 85th percentile by hour">
+        <div id="fc-planner-chart" class="chart-wrap" aria-label="Planned trip time against time enough for 85 trips out of 100, hour by hour">
           <div class="skel-chart"></div>
         </div>
-        <p class="source-line">from running_time_bands</p>
+        <p class="source-line">From the table running_time_bands</p>
       </div>
     </div>
 
@@ -385,7 +387,7 @@
            id="panel-whatif" aria-labelledby="tbtn-whatif">
 
     <p class="tab-eyebrow">Step 7 of 8 · Try it</p>
-    <h2 class="tab-hl">Add a bus.<br><span class="hl2">See what changes.</span></h2>
+    <h2 class="tab-hl">What if we add a bus?<br><span class="hl2">Try it and see what changes.</span></h2>
 
     <!-- Focal: controls + result -->
     <div class="tab-focal">
@@ -396,11 +398,11 @@
       <div class="ctrl-row">
         <div class="ctrl-group">
           <label for="wi-route">Crowded route</label>
-          <select id="wi-route" aria-label="Select crowded route"></select>
+          <select id="wi-route" aria-label="Pick a crowded route"></select>
         </div>
         <div class="ctrl-group">
           <label for="wi-hour">Hour</label>
-          <select id="wi-hour" aria-label="Select hour"></select>
+          <select id="wi-hour" aria-label="Pick an hour"></select>
         </div>
       </div>
 
@@ -423,36 +425,36 @@
               Double-decker<br><span>70 seats*</span>
             </button>
           </div>
-          <p class="note" id="wi-dbl-note" style="margin-top:4px">* 70 seats assumed</p>
+          <p class="note" id="wi-dbl-note" style="margin-top:4px">* We assumed 70 seats.</p>
         </div>
         <div class="ctrl-group">
           <label for="wi-donor">Take a bus from (optional)</label>
-          <select id="wi-donor" aria-label="Donor route with spare capacity">
+          <select id="wi-donor" aria-label="A route with seats to spare, to take a bus from">
             <option value="">none</option>
           </select>
         </div>
       </div>
 
       <div id="whatif-results">
-        <p class="note">Select a route and hour above.</p>
+        <p class="note">Pick a route and an hour above.</p>
       </div>
     </div>
 
     <!-- Detail section -->
     <div class="tab-detail">
-      <p class="detail-heading">The detail</p>
+      <p class="detail-heading">More detail</p>
       <p class="caption" style="margin-bottom:12px">
-        Computed in this browser from <strong>supply_vs_demand_by_route_hour</strong>
-        using the same planning rule as the Supply and capacity tab.
+        Worked out in this browser from the table <strong>supply_vs_demand_by_route_hour</strong>,
+        with the same quick rule as the Enough buses tab.
         No measured data is changed.
       </p>
       <div class="assumptions">
-        <strong>Assumptions on screen:</strong>
+        <strong>What we assume:</strong>
         <ul>
-          <li>Boardings do not change when more buses run.</li>
+          <li>The number of people getting on stays the same when more buses run.</li>
           <li>A bus can reach the other route (not checked here).</li>
-          <li>Standing capacity figures are not verified in RTA's fleet list.</li>
-          <li>The planning rule uses seated capacity only unless stated otherwise.</li>
+          <li>Standing room figures are not verified in RTA's fleet list.</li>
+          <li>The rule counts seats only, unless a row says otherwise.</li>
         </ul>
       </div>
     </div>
@@ -463,8 +465,8 @@
   <section class="panel" role="tabpanel"
            id="panel-build" aria-labelledby="tbtn-build">
 
-    <p class="tab-eyebrow">Step 8 of 8 · The pipeline</p>
-    <h2 class="tab-hl"><span id="bld-hl-zones">Five</span> questions.<br><span class="hl2"><span id="bld-hl-steps">One flow</span><span id="bld-hl-unit"></span></span></h2>
+    <p class="tab-eyebrow">Step 8 of 8 · How it is built in Dataiku</p>
+    <h2 class="tab-hl">How is it built?<br><span class="hl2"><span id="bld-hl-zones">Five</span> questions, <span id="bld-hl-steps">one Flow</span><span id="bld-hl-unit">.</span></span></h2>
     <p class="source-line" id="bld-hl-src">Counted live from the Flow in Dataiku.</p>
 
     <!-- Focal: four zone cards -->
@@ -473,7 +475,7 @@
         <div class="zone-card">
           <p class="zc-eyebrow">Zone 1</p>
           <h3>Passenger demand</h3>
-          <p>Who boards, where, and when?</p>
+          <p>Who gets on a bus, where, and when?</p>
           <ul><li>count_taps</li><li>demand_by_hour</li><li>demand_by_route_hour</li><li>demand_by_stop</li></ul>
         </div>
         <div class="zone-card">
@@ -497,7 +499,7 @@
         <div class="zone-card">
           <p class="zc-eyebrow">Zone 5</p>
           <h3>Priorities</h3>
-          <p>Where does lateness reach the most passengers?</p>
+          <p>Where do late buses meet the most passengers?</p>
           <ul><li>compute_passenger_impact_by_route_hour</li><li>compute_passenger_impact_scored</li><li>compute_passenger_impact_top25</li></ul>
         </div>
       </div>
@@ -505,18 +507,18 @@
 
     <!-- Detail section -->
     <div class="tab-detail">
-      <p class="detail-heading">The detail</p>
+      <p class="detail-heading">More detail</p>
 
       <div class="flow-zone">
         <h3>Zone 1: Passenger demand</h3>
-        <p class="caption" style="margin-bottom:12px">The question: how many people board, where and when? Starts from RTA's nol taps for Monday 15 December 2025.</p>
+        <p class="caption" style="margin-bottom:12px">The question: how many people get on, where, and when? It starts from RTA's nol card taps for Monday 15 December 2025.</p>
         <div class="flow-step">
           <span class="flow-step-kind">Python</span>
-          <span><strong>count_taps</strong>: reads the taps. A check-in is a boarding and a check-out an alighting. Taps before 03:00 belong to the end of the service day, so they count as hours 24 to 26. The card, the device and the vehicle are dropped here: the output holds counts only.</span>
+          <span><strong>count_taps</strong>: reads the taps. Tapping in means getting on. Tapping out means getting off. Taps before 3 am still belong to the day before, so they count as hours 24 to 26. The card, the device and the vehicle are removed here: what comes out holds counts only.</span>
         </div>
         <div class="flow-step">
           <span class="flow-step-kind visual">Group</span>
-          <span><strong>demand_by_hour</strong>: boardings and alightings added up by hour.</span>
+          <span><strong>demand_by_hour</strong>: people getting on and people getting off, added up by hour.</span>
         </div>
         <div class="flow-step">
           <span class="flow-step-kind visual">Group</span>
@@ -530,14 +532,14 @@
 
       <div class="flow-zone">
         <h3>Zone 2: Service reliability</h3>
-        <p class="caption" style="margin-bottom:12px">The question: does the bus leave on time? Starts from RTA's running-time table and the fleet list.</p>
+        <p class="caption" style="margin-bottom:12px">The question: does the bus leave on time? It starts from RTA's table of real trip times and the fleet list.</p>
         <div class="flow-step">
           <span class="flow-step-kind">Python</span>
-          <span><strong>clean_running_time</strong>: one row per bus per stop. Turns clock text into seconds on the service-day clock, works out how late each departure was, and adds the bus type. The driver and the vehicle number are dropped here.</span>
+          <span><strong>clean_running_time</strong>: one row for each bus at each stop. It turns clock times into seconds from the start of the day, works out how late the bus left each stop, and adds the bus type. The driver and the vehicle number are removed here.</span>
         </div>
         <div class="flow-step">
           <span class="flow-step-kind visual">Group</span>
-          <span><strong>punctuality_by_hour</strong>: share of departures 5 or more minutes late, average lateness, share leaving early and share of stops passed without opening the doors, by hour.</span>
+          <span><strong>punctuality_by_hour</strong>: by hour, the share of buses leaving 5 or more minutes late, how late they were on average, the share leaving early, and the share of stops passed without opening the doors.</span>
         </div>
         <div class="flow-step">
           <span class="flow-step-kind visual">Group</span>
@@ -551,31 +553,31 @@
 
       <div class="flow-zone">
         <h3>Zone 3: Supply and capacity</h3>
-        <p class="caption" style="margin-bottom:12px">The question: were enough buses sent? Uses the results of Zones 1 and 2.</p>
+        <p class="caption" style="margin-bottom:12px">The question: were enough buses sent? It uses the results of Zones 1 and 2.</p>
         <div class="flow-step">
           <span class="flow-step-kind">Python</span>
-          <span><strong>buses_needed_rule</strong>: applies RTA's planning rule as its scheduling engineer described it: boardings in the hour, divided by what one bus carries, gives the buses needed. Output: supply_vs_demand_by_route_hour.</span>
+          <span><strong>buses_needed_rule</strong>: uses RTA's quick rule, as RTA's scheduling engineer described it: the people who got on in the hour, divided by what one bus carries, gives the buses needed. Output: supply_vs_demand_by_route_hour.</span>
         </div>
         <div class="flow-step">
           <span class="flow-step-kind visual">Group</span>
-          <span><strong>supply_status_by_hour</strong>: how many routes were short, in balance or under-used, by hour.</span>
+          <span><strong>supply_status_by_hour</strong>: by hour, how many routes were short of buses, about right, or used less than a fifth of their seats.</span>
         </div>
       </div>
 
       <div class="flow-zone">
         <h3>Zone 4: Forecast</h3>
-        <p class="caption" style="margin-bottom:12px">The question: how long will each trip really take? Uses the running-time table, the fleet list and boardings from Zone 1.</p>
+        <p class="caption" style="margin-bottom:12px">The question: how long will each trip really take? It uses RTA's table of real trip times, the fleet list, and the people getting on from Zone 1.</p>
         <div class="flow-step">
           <span class="flow-step-kind">Python</span>
-          <span><strong>build_trip_table</strong>: one row per trip, holding only what was knowable 30 minutes before it was due to leave: planned running time, time of day, bus type, how the route ran in the two hours before, and boardings on the route in the last full hour. The vehicle number links a bus to its previous trip and is then dropped.</span>
+          <span><strong>build_trip_table</strong>: one row for each trip. It holds only what was known 30 minutes before the trip was due to leave: the planned trip time, the time of day, the bus type, how the route ran in the two hours before, and how many people got on the route in the last full hour. The vehicle number links a bus to its trip before, and is then removed.</span>
         </div>
         <div class="flow-step">
           <span class="flow-step-kind">Python</span>
-          <span><strong>forecast_running_time</strong>: gradient-boosted trees (LightGBM). Learns from trips due before 16:00 and is tested on every trip from 16:00 on. Outputs: running_time_forecast, running_time_metrics, running_time_drivers.</span>
+          <span><strong>forecast_running_time</strong>: the model (gradient-boosted trees, LightGBM). It learns from trips due before 4 pm, and is tested on every trip from 4 pm on, which it has not seen. Outputs: running_time_forecast, running_time_metrics, running_time_drivers.</span>
         </div>
         <div class="flow-step">
           <span class="flow-step-kind">Python</span>
-          <span><strong>running_time_bands</strong>: for each route, direction and hour: the planned running time, the middle trip, and the time that covers 85 trips in 100. The difference is the extra time that hour needs.</span>
+          <span><strong>running_time_bands</strong>: for each route, direction and hour: the planned trip time, the time the middle trip took, and the time that is enough for 85 trips out of 100. The difference is the extra time that hour needs.</span>
         </div>
         <div class="flow-step">
           <span class="flow-step-kind visual">Group</span>

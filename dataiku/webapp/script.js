@@ -74,19 +74,19 @@ function fmtHourShort(h) {
 }
 
 function fmtPct(v, digits) {
-  if (v == null) return '—';
+  if (v == null) return '–';
   return (Number(v) * 100).toFixed(digits == null ? 1 : digits) + '%';
 }
 
 function fmtNum(v, dec) {
-  if (v == null) return '—';
+  if (v == null) return '–';
   return Number(v).toLocaleString('en-GB', {
     maximumFractionDigits: dec == null ? 0 : dec,
   });
 }
 
 function fmtSec(v) {
-  if (v == null) return '—';
+  if (v == null) return '–';
   const s = Math.round(Number(v));
   return s >= 60
     ? Math.floor(s / 60) + ' min ' + (s % 60) + ' s'
@@ -100,7 +100,7 @@ async function apiFetch(path) {
   try {
     res = await fetch(url);
   } catch (e) {
-    throw new Error('Network error: ' + e.message);
+    throw new Error('Could not reach the server: ' + e.message);
   }
   const json = await res.json();
   if (!res.ok) throw new Error(json.error || 'HTTP ' + res.status);
@@ -196,7 +196,7 @@ function buildDualLine(data, opts) {
   const yL = scaleLinear(0, maxL, iH, 0);
   const yR = scaleLinear(0, maxB, iH, 0);
 
-  const svg = makeSvg(W, H, 'Share of late departures and total boardings by hour');
+  const svg = makeSvg(W, H, 'Share of buses leaving late, and people getting on, hour by hour');
   const g = se('g', { transform: 'translate(' + ml + ',' + mt + ')' });
   svg.appendChild(g);
 
@@ -250,20 +250,20 @@ function buildDualLine(data, opts) {
   // Axis labels (rotated)
   const lbl1 = se('text', { 'text-anchor': 'middle', 'font-size': 11, fill: C.over,
     transform: 'translate(-48,' + (iH/2) + ') rotate(-90)' });
-  lbl1.textContent = '5+ min late %';
+  lbl1.textContent = '% leaving 5+ min late';
   g.appendChild(lbl1);
 
   const lbl2 = se('text', { 'text-anchor': 'middle', 'font-size': 11, fill: C.spare,
     transform: 'translate(' + (iW+52) + ',' + (iH/2) + ') rotate(90)' });
-  lbl2.textContent = 'boardings';
+  lbl2.textContent = 'people getting on';
   g.appendChild(lbl2);
 
   // Legend
   const lx = 4;
   g.appendChild(seLine(lx, mt - 8, lx + 18, mt - 8, { stroke: C.over, 'stroke-width': 2.5 }));
-  g.appendChild(seText(lx + 22, mt - 4, '5+ min late (left axis)', { 'font-size': 11, fill: C.ink }));
+  g.appendChild(seText(lx + 22, mt - 4, 'Buses 5+ min late (left)', { 'font-size': 11, fill: C.ink }));
   g.appendChild(seLine(lx + 180, mt - 8, lx + 198, mt - 8, { stroke: C.spare, 'stroke-width': 2 }));
-  g.appendChild(seText(lx + 202, mt - 4, 'boardings (right axis)', { 'font-size': 11, fill: C.ink }));
+  g.appendChild(seText(lx + 202, mt - 4, 'People getting on (right)', { 'font-size': 11, fill: C.ink }));
 
   return svg;
 }
@@ -369,7 +369,7 @@ function buildHeatmap(data) {
     preserveAspectRatio: 'xMinYMin meet',
     style: 'min-width:' + Math.min(W, 760) + 'px;width:' + W + 'px;height:auto',
     role: 'img',
-    'aria-label': 'Route-hour lateness heatmap, 5+ min late %',
+    'aria-label': 'Routes and hours, coloured by the share of buses leaving 5 or more minutes late',
   });
 
   top25.forEach(function(route, ri) {
@@ -415,7 +415,7 @@ function buildHeatmap(data) {
   svg.appendChild(seText(lx, ly + 12, '0%', { 'font-size': 9, fill: C.g4 }));
   svg.appendChild(seText(lx + steps * 20 + 20, ly + 12,
     fmtPct(maxLate, 0), { 'text-anchor': 'end', 'font-size': 9, fill: C.g4 }));
-  svg.appendChild(seText(lx + (steps * 10) + 10, ly + 12, 'late %',
+  svg.appendChild(seText(lx + (steps * 10) + 10, ly + 12, '% late',
     { 'text-anchor': 'middle', 'font-size': 9, fill: C.g3 }));
 
   return svg;
@@ -453,7 +453,7 @@ function buildStackedBar(data) {
   const bW = Math.max(4, bGap * 0.65);
   const yS = scaleLinear(0, maxT, iH, 0);
 
-  const svg = makeSvg(W, H, 'Route count by status and hour');
+  const svg = makeSvg(W, H, 'Number of routes in each group, hour by hour');
   const g = se('g', { transform: 'translate(' + ml + ',' + mt + ')' });
   svg.appendChild(g);
 
@@ -490,7 +490,7 @@ function buildStackedBar(data) {
   // Y label
   const lbl = se('text', { 'text-anchor': 'middle', 'font-size': 11, fill: C.g4,
     transform: 'translate(-40,' + (iH/2) + ') rotate(-90)' });
-  lbl.textContent = 'routes';
+  lbl.textContent = 'number of routes';
   g.appendChild(lbl);
 
   return svg;
@@ -557,11 +557,11 @@ async function renderDay() {
     // Why copy
     if (whyEl) {
       whyEl.innerHTML =
-        '<strong>What this is:</strong> measured departures and nol card boardings, 15 December 2025. ' +
-        '<strong>Finding:</strong> lateness and demand peak in the same two hours. ' +
-        '<strong>Open question:</strong> whether the bus shortage causes the lateness, or lateness ' +
-        'causes missed connections that inflate boardings, is not settled here.' +
-        '<br><span style="font-size:var(--sz11);color:var(--muted)">Lateness line shown only for hours with 500 or more recorded departures.</span>';
+        '<strong>What you see:</strong> buses leaving, and people getting on with a nol card, measured on 15 December 2025. ' +
+        '<strong>What it shows:</strong> the most late buses and the most people getting on come in the same two hours. ' +
+        '<strong>Not settled here:</strong> do too few buses cause the late buses? Or do late buses make people ' +
+        'miss their next bus, and so push up the count of people getting on?' +
+        '<br><span style="font-size:var(--sz11);color:var(--muted)">The red line shows only hours with 500 or more bus departures.</span>';
     }
 
     // Worklist link
@@ -570,10 +570,10 @@ async function renderDay() {
 
     // Presenter notes for this tab
     _presenterData.day = {
-      say: 'On 15 December 2025, the morning and evening peaks carried roughly the same crowd. ' +
-           'The evening was three times more likely to leave late.',
-      point: 'the red lateness line peaking in the right half of the chart',
-      next: 'tab 2 — Planner\'s worklist',
+      say: 'On 15 December 2025, about the same number of people got on in the morning peak as in the evening peak. ' +
+           'In the evening, a bus was three times as likely to leave late.',
+      point: 'the red line, highest in the right half of the chart',
+      next: 'tab 2, The planner\'s list',
     };
     _updatePresenterPanel('day');
 
@@ -621,13 +621,13 @@ async function renderReliability() {
           '<span class="rank-num">' + (i+1) + '</span>' +
           '<span class="rank-label">' + r.route + ' at ' + fmtHour(r.hour) + '</span>' +
           '<span class="rank-val">' + fmtPct(r.late_5min_avg, 0) + '</span>' +
-          '<span class="rank-sub">(' + fmtNum(r.count) + ' dep.)</span>' +
+          '<span class="rank-sub">(' + fmtNum(r.count) + ' departures)</span>' +
           '</li>';
       });
       html += '</ol>';
       rlEl.innerHTML = html;
     } else {
-      rlEl.innerHTML = '<p class="note">No route-hours with 20+ departures found.</p>';
+      rlEl.innerHTML = '<p class="note">No route and hour has 20 or more departures.</p>';
     }
 
     // Bus type table
@@ -640,7 +640,7 @@ async function renderReliability() {
       html2 += '<li>' +
         '<span class="rank-label">' + bt + '</span>' +
         '<span class="rank-val">' + fmtPct(r.late_5min_avg, 0) + '</span>' +
-        '<span class="rank-sub">' + fmtNum(r.count) + ' dep. | ' + fmtSec(r.late_s_avg) + ' avg</span>' +
+        '<span class="rank-sub">' + fmtNum(r.count) + ' departures · ' + fmtSec(r.late_s_avg) + ' late on average</span>' +
         '</li>';
     });
     html2 += '</ol>';
@@ -680,7 +680,7 @@ async function renderDemand() {
     hourEl.innerHTML = '';
     const hourData = S.dHour.slice().sort(function(a,b) { return a.hour - b.hour; });
     hourEl.appendChild(buildBar(hourData, 'hour', 'boardings_sum', {
-      color: C.neutral, yLabel: 'boardings',
+      color: C.neutral, yLabel: 'people getting on',
     }));
 
     // Top 15 stops
@@ -691,13 +691,13 @@ async function renderDemand() {
           '<span class="rank-num">' + (i+1) + '</span>' +
           '<span class="rank-label">' + (r.stop_name || r.stop_id) + '</span>' +
           '<span class="rank-val">' + fmtNum(r.boardings_sum) + '</span>' +
-          '<span class="rank-sub">boardings</span>' +
+          '<span class="rank-sub">got on</span>' +
           '</li>';
       });
       html += '</ol>';
       stopEl.innerHTML = html;
     } else {
-      stopEl.innerHTML = '<p class="note">No stop data available.</p>';
+      stopEl.innerHTML = '<p class="note">No stop figures to show.</p>';
     }
 
     // Route selector
@@ -705,7 +705,7 @@ async function renderDemand() {
     const rSet = {};
     S.dRouteHour.forEach(function(r) { if (!rSet[r.route]) { rSet[r.route] = 1; routes.push(r.route); } });
     routes.sort();
-    selEl.innerHTML = '<option value="">pick a route</option>';
+    selEl.innerHTML = '<option value="">Pick a route</option>';
     routes.forEach(function(r) {
       const opt = document.createElement('option');
       opt.value = r;
@@ -732,24 +732,24 @@ async function renderDemand() {
 function renderRouteDetail(container) {
   const route = S.demandRoute;
   if (!route || !S.dRouteHour) {
-    container.innerHTML = '<p class="note">Select a route above.</p>';
+    container.innerHTML = '<p class="note">Pick a route above.</p>';
     return;
   }
   const rows = S.dRouteHour
     .filter(function(r) { return r.route === route; })
     .sort(function(a,b) { return a.hour - b.hour; });
   if (!rows.length) {
-    container.innerHTML = '<p class="note">No data for route ' + route + '.</p>';
+    container.innerHTML = '<p class="note">No figures for route ' + route + '.</p>';
     return;
   }
   container.innerHTML = '';
   container.appendChild(buildBar(rows, 'hour', 'boardings_sum', {
-    color: C.flow, yLabel: 'boardings',
+    color: C.flow, yLabel: 'people getting on',
     W: 460, H: 180,
   }));
   const p = document.createElement('p');
   p.className = 'caption';
-  p.textContent = 'Route ' + route + ' boardings by hour. Source: demand_by_route_hour';
+  p.textContent = 'Route ' + route + ': people getting on, hour by hour. From the table demand_by_route_hour.';
   container.appendChild(p);
 }
 
@@ -771,7 +771,7 @@ async function renderSupply() {
     const hSet = {};
     S.supply.forEach(function(r) { if (!hSet[r.hour]) { hSet[r.hour] = 1; hours.push(r.hour); } });
     hours.sort(function(a,b) { return a-b; });
-    selEl.innerHTML = '<option value="">pick an hour</option>';
+    selEl.innerHTML = '<option value="">Pick an hour</option>';
     hours.forEach(function(h) {
       const opt = document.createElement('option');
       opt.value = h;
@@ -828,10 +828,10 @@ async function renderSupply() {
       });
       var bestH = null;
       Object.keys(spareByHour).forEach(function(h) { if (bestH === null || spareByHour[h] > spareByHour[bestH]) bestH = h; });
-      var txt = 'At ' + fmtHour(hour) + ', by this rule ' + shortN + ' routes were short of buses and ' + spareN + ' had less than a fifth of their seats used.';
+      var txt = 'At ' + fmtHour(hour) + ', by this rule, ' + shortN + ' routes were short of buses. ' + spareN + ' routes used less than a fifth of their seats.';
       if (bestH !== null && Number(bestH) !== hour && spareByHour[bestH] > spareN) {
-        txt += ' The room is at other hours: at ' + fmtHour(Number(bestH)) + ', ' + spareByHour[bestH] + ' routes had less than a fifth of their seats used.';
-        txt += ' So the gap is mostly one of timing: buses are spread across the day more evenly than boardings are.';
+        txt += ' The empty seats are at other hours: at ' + fmtHour(Number(bestH)) + ', ' + spareByHour[bestH] + ' routes used less than a fifth of their seats.';
+        txt += ' So the gap is mostly about timing: buses are spread across the day more evenly than the people who get on.';
       }
       return txt;
     }
@@ -865,12 +865,12 @@ async function renderSupply() {
 function renderSupplyHourDetail(container) {
   const h = S.supplyHour;
   if (!h || !S.supply) {
-    container.innerHTML = '<p class="note">Select an hour to see the route breakdown.</p>';
+    container.innerHTML = '<p class="note">Pick an hour to see each route.</p>';
     return;
   }
   const rows = S.supply.filter(function(r) { return r.hour === h; });
   if (!rows.length) {
-    container.innerHTML = '<p class="note">No data for ' + fmtHour(h) + '.</p>';
+    container.innerHTML = '<p class="note">No figures for ' + fmtHour(h) + '.</p>';
     return;
   }
 
@@ -893,7 +893,7 @@ function renderSupplyHourDetail(container) {
         '<span class="rank-label">' + r.route + '</span>' +
         '<span class="rank-val">-' + fmtNum(r.buses_short_seated) + ' bus' +
           (Number(r.buses_short_seated) !== 1 ? 'es' : '') + '</span>' +
-        '<span class="rank-sub">' + fmtNum(r.boardings) + ' boardings</span>' +
+        '<span class="rank-sub">' + fmtNum(r.boardings) + ' got on</span>' +
         '</li>';
     });
     html += '</ol>';
@@ -902,7 +902,7 @@ function renderSupplyHourDetail(container) {
   }
   html += '</div><div>';
 
-  html += '<h3>Spare capacity at ' + fmtHour(h) + ' (' + spare.length + ' routes)</h3>';
+  html += '<h3>Mostly empty at ' + fmtHour(h) + ' (' + spare.length + ' routes)</h3>';
   if (spare.length) {
     html += '<ol class="rank-list">';
     spare.slice(0, 10).forEach(function(r) {
@@ -913,11 +913,11 @@ function renderSupplyHourDetail(container) {
     });
     html += '</ol>';
   } else {
-    html += '<p class="note">No routes under a fifth used at this hour.</p>';
+    html += '<p class="note">No route used less than a fifth of its seats at this hour.</p>';
   }
-  html += '<p class="caption" style="margin-top:8px">' + inBalance.length + ' routes in balance.</p>';
+  html += '<p class="caption" style="margin-top:8px">' + inBalance.length + ' routes had about the right number of buses.</p>';
   html += '</div></div>';
-  html += '<p class="caption">Source: supply_vs_demand_by_route_hour</p>';
+  html += '<p class="caption">From the table supply_vs_demand_by_route_hour</p>';
 
   container.innerHTML = html;
 }
@@ -1027,7 +1027,7 @@ function updateDonorRoutes() {
   donorRoutes.forEach(function(r) {
     const opt = document.createElement('option');
     opt.value = r;
-    opt.textContent = r + ' (spare)';
+    opt.textContent = r + ' (has room)';
     donorSel.appendChild(opt);
   });
   if (wi.donor) donorSel.value = wi.donor;
@@ -1041,13 +1041,13 @@ function computeWhatIf() {
   const route = wi.route;
   const hour  = wi.hour ? Number(wi.hour) : null;
   if (!route || !hour) {
-    resultsEl.innerHTML = '<p class="note">Select a route and hour above.</p>';
+    resultsEl.innerHTML = '<p class="note">Pick a route and an hour above.</p>';
     return;
   }
 
   const rowA = S.supply.find(function(r) { return r.route === route && r.hour === hour; });
   if (!rowA) {
-    resultsEl.innerHTML = '<p class="note">No data for route ' + route + ' at ' + fmtHour(hour) + '.</p>';
+    resultsEl.innerHTML = '<p class="note">No figures for route ' + route + ' at ' + fmtHour(hour) + '.</p>';
     return;
   }
 
@@ -1082,23 +1082,23 @@ function computeWhatIf() {
 
   let html = '<div class="simulated-banner" aria-live="polite">SIMULATED</div>';
   html += '<table class="whatif-table">';
-  html += '<thead><tr><th>Metric</th><th>Now (measured)</th><th class="col-after">What if (SIMULATED)</th></tr></thead>';
+  html += '<thead><tr><th>Figure</th><th>Now (measured)</th><th class="col-after">What if (SIMULATED)</th></tr></thead>';
   html += '<tbody>';
   html += wiRow('Route', route, route);
   html += wiRow('Hour', fmtHour(hour), fmtHour(hour));
   html += wiRow('Buses running', fmtNum(tripsOrig), fmtNum(tripsNew), tripsNew !== tripsOrig);
   html += wiRow('Seats per bus', fmtNum(seatsPerBusOrig), fmtNum(seatsPerBusNew), wi.useDouble);
-  html += wiRow('Buses needed (seated rule)', fmtNum(needOrig), fmtNum(needNew), needNew !== needOrig);
-  html += wiRow('Buses short (seated)', fmtNum(shortOrig), fmtNum(shortNew), shortNew < shortOrig, shortNew > shortOrig);
-  html += wiRow('Places per bus (with standing)', fmtNum(placesPerBusOrig), fmtNum(placesPerBusNew), wi.useDouble);
-  html += wiRow('Buses needed (with standing)', fmtNum(needStandOrig), fmtNum(needStandNew), needStandNew !== needStandOrig);
-  html += wiRow('Buses short (with standing)', fmtNum(shortStandOrig), fmtNum(shortStandNew),
+  html += wiRow('Buses needed (everyone seated)', fmtNum(needOrig), fmtNum(needNew), needNew !== needOrig);
+  html += wiRow('Buses short (everyone seated)', fmtNum(shortOrig), fmtNum(shortNew), shortNew < shortOrig, shortNew > shortOrig);
+  html += wiRow('Room per bus (seats and standing)', fmtNum(placesPerBusOrig), fmtNum(placesPerBusNew), wi.useDouble);
+  html += wiRow('Buses needed (counting standing room)', fmtNum(needStandOrig), fmtNum(needStandNew), needStandNew !== needStandOrig);
+  html += wiRow('Buses short (counting standing room)', fmtNum(shortStandOrig), fmtNum(shortStandNew),
     shortStandNew < shortStandOrig, shortStandNew > shortStandOrig);
-  html += wiRow('Boardings per seat', bpsOrig != null ? fmtNum(bpsOrig*100, 0)+'%' : '—',
-    bpsNew != null ? fmtNum(bpsNew*100, 0)+'%' : '—', bpsNew < bpsOrig, bpsNew > bpsOrig);
+  html += wiRow('People getting on, per seat', bpsOrig != null ? fmtNum(bpsOrig*100, 0)+'%' : '–',
+    bpsNew != null ? fmtNum(bpsNew*100, 0)+'%' : '–', bpsNew < bpsOrig, bpsNew > bpsOrig);
   html += '</tbody></table>';
-  html += '<p class="note" style="margin-top:8px">Standing capacity from RTA\'s scheduling engineer; ' +
-    'marked not verified in fleet data. Double-decker standing capacity: 35 (assumed, not in fleet data).</p>';
+  html += '<p class="note" style="margin-top:8px">Standing room: the figure comes from RTA\'s scheduling engineer. ' +
+    'The fleet list marks it as not verified. Double-decker standing room: 35 (assumed, not in the fleet list).</p>';
 
   // Donor route
   if (wi.donor && wi.donor !== route) {
@@ -1114,15 +1114,15 @@ function computeWhatIf() {
       const dBpsOrig   = dTripsOrig > 0 ? dBoards / (dTripsOrig * dSeats) : null;
       const dBpsNew    = dTripsNew > 0  ? dBoards / (dTripsNew * dSeats)  : null;
 
-      html += '<h3 style="margin-top:20px">Donor route ' + wi.donor +
+      html += '<h3 style="margin-top:20px">Route ' + wi.donor + ' gives one bus' +
         ' <span class="simulated-banner" style="font-size:var(--sz11)">SIMULATED</span></h3>';
-      html += '<table class="whatif-table"><thead><tr><th>Metric</th>' +
+      html += '<table class="whatif-table"><thead><tr><th>Figure</th>' +
         '<th>Now (measured)</th><th class="col-after">If one bus is taken</th></tr></thead><tbody>';
       html += wiRow('Buses running', fmtNum(dTripsOrig), fmtNum(dTripsNew));
-      html += wiRow('Buses short', fmtNum(dShortOrig), fmtNum(dShortNew), dShortNew < dShortOrig, dShortNew > dShortOrig);
-      html += wiRow('Boardings per seat',
-        dBpsOrig != null ? fmtNum(dBpsOrig*100,0)+'%' : '—',
-        dBpsNew  != null ? fmtNum(dBpsNew*100,0)+'%'  : '—',
+      html += wiRow('Buses short (everyone seated)', fmtNum(dShortOrig), fmtNum(dShortNew), dShortNew < dShortOrig, dShortNew > dShortOrig);
+      html += wiRow('People getting on, per seat',
+        dBpsOrig != null ? fmtNum(dBpsOrig*100,0)+'%' : '–',
+        dBpsNew  != null ? fmtNum(dBpsNew*100,0)+'%'  : '–',
         false, dBpsNew > dBpsOrig);
       html += '</tbody></table>';
     }
@@ -1158,27 +1158,40 @@ function _fcNotBuilt(label) {
   return '<p class="not-built">' + label + ' has not been built yet.</p>';
 }
 
+// Plain names for the ways of guessing. The accuracy table keeps the name stored in running_time_metrics
+// beside each one, in small text. A name not listed here is shown as it is stored.
+const FC_METHOD_PLAIN = {
+  'RTA timetable (the plan)': 'RTA\'s timetable',
+  'Model, timetable features only': 'Our model, using timetable facts only',
+  'Model, with what is known 30 minutes ahead': 'Our model, plus what is known 30 minutes ahead',
+};
+function _fcMethodPlain(method) {
+  return FC_METHOD_PLAIN[method] || method || '';
+}
+
 function _fcMetricTable(rows) {
   // Table: method, trips, MAE, RMSE, MAPE, gain vs timetable (with range), gain vs best simple
   const BANDS = ['16:00 to 18:59', '19:00 to end of service', 'all trips from 16:00'];
   let html = '<div class="table-scroll"><table class="data-table"><thead><tr>';
-  html += '<th>Band</th><th>Method</th><th class="num">Trips</th><th class="num">MAE min</th>';
-  html += '<th class="num">RMSE min</th><th class="num">MAPE</th>';
-  html += '<th class="num">vs timetable</th><th class="num">vs best simple</th></tr></thead><tbody>';
+  html += '<th>Trips<br>tested</th><th>Way of guessing</th><th class="num">Trips</th><th class="num">MAE (average<br>miss), min</th>';
+  html += '<th class="num">RMSE (average<br>miss, with big misses<br>counted more), min</th><th class="num">MAPE (average<br>miss as a share of<br>the real value)</th>';
+  html += '<th class="num">Closer than<br>the timetable</th><th class="num">Closer than the<br>best simple guess</th></tr></thead><tbody>';
   rows.forEach(function(r) {
     const gain = r.gain_vs_timetable != null ? fmtPct(r.gain_vs_timetable, 0) : '';
     const range = (r.gain_low != null && r.gain_high != null)
-      ? ' (' + fmtPct(r.gain_low, 0) + ' to ' + fmtPct(r.gain_high, 0) + ')'
+      ? ' (between ' + fmtPct(r.gain_low, 0) + ' and ' + fmtPct(r.gain_high, 0) + ')'
       : '';
     const gainStr = r.gain_vs_timetable != null
       ? '<span class="col-gain">' + gain + range + '</span>'
-      : '<span style="color:var(--g3)">baseline</span>';
+      : '<span style="color:var(--g3)">this is the timetable</span>';
     const vs_simple = r.gain_vs_best_simple != null
       ? '<span class="col-gain">' + fmtPct(r.gain_vs_best_simple, 0) + '</span>'
       : '';
     html += '<tr>';
     html += '<td style="font-size:var(--sz11);color:var(--g4)">' + (r.tested_on || '') + '</td>';
-    html += '<td>' + (r.method || '') + '</td>';
+    const plainMethod = _fcMethodPlain(r.method);
+    html += '<td>' + plainMethod + (plainMethod !== (r.method || '')
+      ? '<br><span style="font-size:var(--sz11);color:var(--muted)">' + r.method + '</span>' : '') + '</td>';
     html += '<td class="num">' + fmtNum(r.trips) + '</td>';
     html += '<td class="num col-miss">' + (r.mae_minutes != null ? r.mae_minutes.toFixed(1) : '') + '</td>';
     html += '<td class="num">' + (r.rmse_minutes != null ? r.rmse_minutes.toFixed(1) : '') + '</td>';
@@ -1193,7 +1206,7 @@ function _fcMetricTable(rows) {
 
 function _fcMethodBars(eveningRows) {
   // Horizontal bars: MAE in minutes for each method in the evening band
-  if (!eveningRows || !eveningRows.length) return _fcNotBuilt('Method comparison');
+  if (!eveningRows || !eveningRows.length) return _fcNotBuilt('The chart comparing each way of guessing');
   const maxMae = Math.max.apply(null, eveningRows.map(function(r) { return r.mae_minutes || 0; }));
   if (!maxMae) return '';
 
@@ -1212,7 +1225,7 @@ function _fcMethodBars(eveningRows) {
     const pct = maxMae > 0 ? Math.round((r.mae_minutes / maxMae) * 100) : 0;
     const col = barColour(r.method);
     html += '<div class="method-bar-row">';
-    html += '<span class="method-bar-label">' + (r.method || '') + '</span>';
+    html += '<span class="method-bar-label">' + _fcMethodPlain(r.method) + '</span>';
     html += '<div class="method-bar-track">';
     html += '<div class="method-bar-fill" style="width:' + pct + '%;background:' + col + '">';
     html += '<span class="method-bar-val">' + (r.mae_minutes != null ? r.mae_minutes.toFixed(1) + ' min' : '') + '</span>';
@@ -1225,9 +1238,9 @@ function _fcMethodBars(eveningRows) {
 
 function _fcHourChart(byHour) {
   // Dual bar chart: timetable MAE vs model MAE by hour from 16:00
-  if (!byHour || !byHour.length) return _fcNotBuilt('Hour breakdown');
+  if (!byHour || !byHour.length) return _fcNotBuilt('The hour-by-hour chart');
   const evening = byHour.filter(function(r) { return (r.hour || 0) >= 16; });
-  if (!evening.length) return _fcNotBuilt('Hour breakdown');
+  if (!evening.length) return _fcNotBuilt('The hour-by-hour chart');
 
   const W = 560, H = 180, padL = 40, padR = 8, padT = 10, padB = 32;
   const iW = W - padL - padR, iH = H - padT - padB;
@@ -1278,14 +1291,14 @@ function _fcHourChart(byHour) {
   const wrap = document.createElement('div');
   wrap.className = 'chart-wrap';
   wrap.setAttribute('role', 'img');
-  wrap.setAttribute('aria-label', 'Mean absolute error by hour');
+  wrap.setAttribute('aria-label', 'Average miss in minutes, hour by hour');
   wrap.appendChild(svg);
   return wrap.outerHTML;
 }
 
 function _fcTripChart(trips) {
   // Simple chart: sched_run_min, actual_run_min, model_plan per evening trip in order
-  if (!trips || !trips.length) return _fcNotBuilt('Trip chart');
+  if (!trips || !trips.length) return _fcNotBuilt('The trip-by-trip chart');
   trips = trips.slice().sort(function(a, b) { return (a.hour || 0) - (b.hour || 0) || (a.trip_id || '') < (b.trip_id || '') ? -1 : 1; });
 
   const W = 560, H = 180, padL = 40, padR = 8, padT = 10, padB = 32;
@@ -1293,7 +1306,7 @@ function _fcTripChart(trips) {
   const maxVal = Math.max.apply(null, trips.map(function(r) {
     return Math.max(r.sched_run_min || 0, r.actual_run_min || 0, r.model_plan || 0);
   }));
-  if (!maxVal) return _fcNotBuilt('Trip chart (no run-time values)');
+  if (!maxVal) return _fcNotBuilt('The trip-by-trip chart (no trip times found)');
 
   const xS = function(i) { return i * (iW / (trips.length - 1 || 1)); };
   const yS = function(v) { return padT + iH - (v / maxVal) * iH; };
@@ -1335,7 +1348,7 @@ function _fcTripChart(trips) {
   // Legend row above the plot — left-aligned, spaced so labels never collide
   const legendItems = [
     { col: C.g3,  label: 'Planned' },
-    { col: C.ink, label: 'Actual' },
+    { col: C.ink, label: 'Real' },
     { col: C.flow, label: 'Forecast' },
   ];
   let lxCursor = 0;
@@ -1353,21 +1366,21 @@ function _fcTripChart(trips) {
 
 function _fcDriverBars(drivers) {
   // Horizontal bars for feature importance (share 0..1)
-  if (!drivers || !drivers.length) return _fcNotBuilt('Feature importance');
+  if (!drivers || !drivers.length) return _fcNotBuilt('The chart of what the model learns from');
   const PLAIN_NAMES = {
-    'sched_run_min': 'Planned running time',
+    'sched_run_min': 'Planned trip time',
     'n_stops': 'Number of stops',
     'hour': 'Hour of day',
-    'sched_dep_min': 'Time of day (minutes since midnight)',
+    'sched_dep_min': 'Time of day, to the minute',
     'route': 'Route',
     'direction': 'Direction',
     'bus_type': 'Bus type',
     'seats': 'Seats',
     'model_year': 'Age of the bus',
-    'layover_sched_min': 'Planned layover before the trip',
+    'layover_sched_min': 'Planned break before the trip',
     'prev_trip_end_late_min': 'How late this bus finished its previous trip',
     'route_recent_ratio': 'How the route ran in the last two hours',
-    'route_boardings_prev_hour': 'Boardings on the route in the last full hour',
+    'route_boardings_prev_hour': 'People getting on this route in the last full hour',
   };
   const top = drivers.slice(0, 12);
   const maxShare = top[0] && top[0].share != null ? Number(top[0].share) : 1;
@@ -1401,16 +1414,16 @@ function _fcCaveats(metrics, summary) {
     const gainSimple = bestSimpleRow.gain_vs_timetable != null
       ? Math.round(Number(bestSimpleRow.gain_vs_timetable) * 100) : null;
     if (gainSimple != null) {
-      items.push('The gain over the best simple baseline (' + (bestSimpleRow.best_simple_was || 'route history') + ') is ' + gainSimple + '%: the model learns patterns the simple baseline does not capture, but the gap is small.');
+      items.push('The best simple guess (' + (bestSimpleRow.best_simple_was || 'route history') + ') is already ' + gainSimple + '% closer than the timetable. Our model finds patterns the simple guess misses, but the gap between them is small.');
     }
   }
   if (modelPlanRow && modelLiveRow) {
     const diffMae = (modelLiveRow.mae_minutes || 0) - (modelPlanRow.mae_minutes || 0);
     if (Math.abs(diffMae) < 0.5) {
-      items.push('Adding the live signals (how the route ran in the last two hours, boardings in the last full hour) did not improve accuracy in the test: the two model rows have almost the same MAE. The model learns most from the planned running time, not from real-time updates.');
+      items.push('Adding what is known 30 minutes ahead (how the route ran in the last two hours, and how many people got on in the last full hour) did not make our model more accurate on the test trips: the two "Our model" rows miss by almost the same amount. The model learns most from the planned trip time, not from live updates.');
     }
   }
-  items.push('This is one day of data. Performance on other days may differ, particularly on days with incidents or unusual demand.');
+  items.push('This is one day of data. On other days the results may be different, most of all on days when something goes wrong on the roads, or when an unusual number of people travel.');
 
   let html = '<div class="caveats-box"><h4>What this does not show</h4><ul>';
   items.forEach(function(s) { html += '<li>' + s + '</li>'; });
@@ -1422,7 +1435,7 @@ function _fcPlannerChart(bands, route) {
   // Section 8: planned vs p85 by hour for the chosen route
   if (!bands || !bands.length) return '';
   const routeBands = bands.filter(function(r) { return r.route === route; });
-  if (!routeBands.length) return '<p class="note">No bands data for route ' + route + '.</p>';
+  if (!routeBands.length) return '<p class="note">No figures for route ' + route + '.</p>';
   const hours = routeBands.map(function(r) { return r.hour; }).filter(function(h) { return h != null; });
   hours.sort(function(a,b) { return a-b; });
 
@@ -1480,7 +1493,7 @@ function _fcPlannerChart(bands, route) {
   g.appendChild(seLine(iW - 160, padT + 5, iW - 148, padT + 5, { stroke: C.g3, 'stroke-width': 2 }));
   g.appendChild(seText(iW - 144, padT + 9, 'Planned', { 'font-size': 10, fill: C.g3 }));
   g.appendChild(seLine(iW - 95, padT + 5, iW - 83, padT + 5, { stroke: C.over, 'stroke-width': 2 }));
-  g.appendChild(seText(iW - 79, padT + 9, '85th percentile', { 'font-size': 10, fill: C.over }));
+  g.appendChild(seText(iW - 79, padT + 9, 'Enough for 85%', { 'font-size': 10, fill: C.over }));
 
   const wrap = document.createElement('div');
   wrap.className = 'chart-wrap';
@@ -1513,16 +1526,16 @@ async function renderForecast() {
       if (hlPct) hlPct.textContent = gain != null ? String(gain) : '?';
       const gainLow  = modelRow.gain_low  != null ? Math.round(Number(modelRow.gain_low)  * 100) : null;
       const gainHigh = modelRow.gain_high != null ? Math.round(Number(modelRow.gain_high) * 100) : null;
-      const rangeStr = (gainLow != null && gainHigh != null) ? ' (' + gainLow + ' to ' + gainHigh + '%)' : '';
+      const rangeStr = (gainLow != null && gainHigh != null) ? ' (between ' + gainLow + '% and ' + gainHigh + '%)' : '';
       summaryEl.textContent =
-        'In the evening peak, the timetable misses actual running time by ' +
-        (ttRow.mae_minutes != null ? ttRow.mae_minutes.toFixed(1) : '?') + ' min on average. ' +
-        'The model brings that to ' + (modelRow.mae_minutes != null ? modelRow.mae_minutes.toFixed(1) : '?') + ' min' +
-        (gain != null ? ', a ' + gain + '% gain' + rangeStr : '') + '. ' +
+        'From 4 to 7 pm, the timetable misses the real trip time by ' +
+        (ttRow.mae_minutes != null ? ttRow.mae_minutes.toFixed(1) : '?') + ' minutes a trip, on average. ' +
+        'Our model misses by ' + (modelRow.mae_minutes != null ? modelRow.mae_minutes.toFixed(1) : '?') + ' minutes' +
+        (gain != null ? ': ' + gain + '% closer' + rangeStr : '') + '. ' +
         (modelRow.learned_from ? 'It learned from ' + modelRow.learned_from + '.' : '') +
-        (modelRow.made ? ' Forecast is made ' + modelRow.made + '.' : '');
+        (modelRow.made ? ' The forecast is made ' + modelRow.made + '.' : '');
     } else if (summaryEl) {
-      summaryEl.textContent = 'Running-time metrics could not be loaded.';
+      summaryEl.textContent = 'The accuracy figures could not be loaded.';
     }
 
     // 2. Method bar chart (evening band)
@@ -1596,7 +1609,7 @@ async function renderForecast() {
         // Show "not built yet" note within planner section
         plannerWrap.removeAttribute('hidden');
         const plannerChart = document.getElementById('fc-planner-chart');
-        if (plannerChart) plannerChart.innerHTML = _fcNotBuilt('running_time_bands');
+        if (plannerChart) plannerChart.innerHTML = _fcNotBuilt('The table running_time_bands');
       }
     }
 
@@ -1615,7 +1628,7 @@ async function _loadTripChart() {
     const trips = await apiFetch(url);
     tripChartEl.innerHTML = _fcTripChart(trips);
   } catch (e) {
-    tripChartEl.innerHTML = '<p class="api-error">Could not load trips: ' + e.message + '</p>';
+    tripChartEl.innerHTML = '<p class="api-error">The trips could not be loaded: ' + e.message + '</p>';
   }
 }
 
@@ -1654,7 +1667,7 @@ function _wlUpdateDraftTotal() {
   }
   textEl.textContent = 'Accepted: ' + fmtNum(accepted.length) + ' change' +
     (accepted.length !== 1 ? 's' : '') + ', adding ' +
-    (totalMins / 60).toFixed(1) + ' bus hours';
+    (totalMins / 60).toFixed(1) + ' hours of bus time';
 }
 
 function _wlBuildTable(rows, band, routeSearch) {
@@ -1675,7 +1688,7 @@ function _wlBuildTable(rows, band, routeSearch) {
   const top = filtered.slice(0, 25);
 
   if (!top.length) {
-    return '<p class="caption" style="color:var(--g3)">No rows match the current filter.</p>';
+    return '<p class="caption" style="color:var(--g3)">No rows match. Try other hours or another route.</p>';
   }
 
   let html = '<table class="data-table wl-table"><thead><tr>';
@@ -1683,12 +1696,12 @@ function _wlBuildTable(rows, band, routeSearch) {
   html += '<th>Direction</th>';
   html += '<th class="num">Hour</th>';
   html += '<th class="num">Trips</th>';
-  html += '<th class="num">Planned min</th>';
-  html += '<th class="num">Median actual</th>';
-  html += '<th class="num">85th pct</th>';
-  html += '<th class="num" style="color:var(--over)">Add min</th>';
-  html += '<th class="num">Over plan</th>';
-  html += '<th class="num">5+ min late</th>';
+  html += '<th class="num">Planned<br>trip, min</th>';
+  html += '<th class="num">Middle trip<br>took, min</th>';
+  html += '<th class="num">Enough for<br>85 in 100</th>';
+  html += '<th class="num" style="color:var(--over)">Minutes<br>to add</th>';
+  html += '<th class="num">Longer<br>than plan</th>';
+  html += '<th class="num">Ended 5+<br>min late</th>';
   html += '<th></th>';
   html += '</tr></thead><tbody>';
 
@@ -1705,10 +1718,10 @@ function _wlBuildTable(rows, band, routeSearch) {
     html += '<td style="font-size:var(--sz11);color:var(--g4)">' + (r.direction || '') + '</td>';
     html += '<td class="num">' + hourStr + '</td>';
     html += '<td class="num">' + fmtNum(r.trips) + '</td>';
-    html += '<td class="num">' + (r.sched_run_min != null ? Number(r.sched_run_min).toFixed(1) : '—') + '</td>';
-    html += '<td class="num">' + (r.actual_p50_min != null ? Number(r.actual_p50_min).toFixed(1) : '—') + '</td>';
-    html += '<td class="num">' + (r.actual_p85_min != null ? Number(r.actual_p85_min).toFixed(1) : '—') + '</td>';
-    html += '<td class="num"><strong style="color:var(--over)">' + (extra != null ? '+' + extra : '—') + '</strong></td>';
+    html += '<td class="num">' + (r.sched_run_min != null ? Number(r.sched_run_min).toFixed(1) : '–') + '</td>';
+    html += '<td class="num">' + (r.actual_p50_min != null ? Number(r.actual_p50_min).toFixed(1) : '–') + '</td>';
+    html += '<td class="num">' + (r.actual_p85_min != null ? Number(r.actual_p85_min).toFixed(1) : '–') + '</td>';
+    html += '<td class="num"><strong style="color:var(--over)">' + (extra != null ? '+' + extra : '–') + '</strong></td>';
     html += '<td class="num">' + fmtPct(r.share_running_over_plan, 0) + '</td>';
     html += '<td class="num">' + fmtPct(r.share_ending_5min_late, 0) + '</td>';
     html += '<td style="white-space:nowrap">';
@@ -1722,18 +1735,18 @@ function _wlBuildTable(rows, band, routeSearch) {
 
   html += '</tbody></table>';
   if (filtered.length > 25) {
-    html += '<p class="source-line">' + fmtNum(filtered.length - 25) + ' more rows not shown. Narrow the filter to see them.</p>';
+    html += '<p class="source-line">' + fmtNum(filtered.length - 25) + ' more rows are not shown. Pick fewer hours or type a route to see them.</p>';
   }
   return html;
 }
 
 function _wlLedgerChart(ledger) {
-  if (!ledger || !ledger.length) return _fcNotBuilt('running_time_ledger_by_hour');
+  if (!ledger || !ledger.length) return _fcNotBuilt('The table running_time_ledger_by_hour');
   const hours = ledger.map(function(r) { return r.hour; });
   const maxVal = Math.max.apply(null, ledger.map(function(r) {
     return (Number(r.extra_bus_minutes_at_p85_sum) || 0) / 60;
   }));
-  if (!maxVal) return _fcNotBuilt('ledger data (no extra bus hours)');
+  if (!maxVal) return _fcNotBuilt('The hour-by-hour total (no extra hours of bus time found)');
 
   const W = 560, H = 180, padL = 48, padR = 8, padT = 10, padB = 32;
   const iW = W - padL - padR, iH = H - padT - padB;
@@ -1768,7 +1781,7 @@ function _wlLedgerChart(ledger) {
   });
 
   // Axis label
-  g.appendChild(seText(-padL + 2, padT + iH / 2, 'bus hours', {
+  g.appendChild(seText(-padL + 2, padT + iH / 2, 'hours of bus time', {
     transform: 'rotate(-90,' + (-padL + 14) + ',' + (padT + iH / 2) + ')',
     'font-size': 10, fill: C.g4,
   }));
@@ -1795,14 +1808,14 @@ function _wlFocalHtml(bands, all) {
 
   return '<div class="wl-focal-wrap">' +
     '<div>' +
-      '<div class="wl-focal-label">more running time the 16:00 to 18:59 band needs, to cover 85 trips in 100<br>' +
-        'The list below holds the ' + fmtNum(listedEvening.length) + ' route, direction and hour rows with 5 or more trips: ' +
-        fmtNum(Math.round(listedEveningHours)) + ' of those bus hours.</div>' +
-      '<div class="source-line">from ' + src + '</div>' +
+      '<div class="wl-focal-label">That is the extra trip time needed from 4 to 7 pm, to leave enough time for 85 trips out of 100.<br>' +
+        'The list below holds the ' + fmtNum(listedEvening.length) + ' rows (a route, a direction and an hour) with 5 or more trips. Together they need ' +
+        fmtNum(Math.round(listedEveningHours)) + ' of those hours.</div>' +
+      '<div class="source-line">From the table ' + src + '</div>' +
     '</div>' +
     '<div>' +
-      '<div class="wl-focal-side">' + fmtNum(Math.round(allHours)) + ' bus hours</div>' +
-      '<div class="wl-focal-side-label">the whole day</div>' +
+      '<div class="wl-focal-side">' + fmtNum(Math.round(allHours)) + ' hours of bus time</div>' +
+      '<div class="wl-focal-side-label">over the whole day</div>' +
     '</div>' +
   '</div>';
 }
@@ -1897,7 +1910,7 @@ async function renderWorklist() {
           hlNum.textContent = fmtNum(Math.round(evHours));
         }
       } else {
-        focalEl.innerHTML = '<p class="not-built">running_time_bands has not been built yet.</p>';
+        focalEl.innerHTML = '<p class="not-built">The table running_time_bands has not been built yet.</p>';
       }
     }
 
@@ -1917,13 +1930,13 @@ async function renderWorklist() {
       }
     } else {
       const tableWrap = document.getElementById('wl-table-wrap');
-      if (tableWrap) tableWrap.innerHTML = '<p class="not-built">running_time_bands has not been built yet.</p>';
+      if (tableWrap) tableWrap.innerHTML = '<p class="not-built">The table running_time_bands has not been built yet.</p>';
     }
 
     // Ledger chart
     const ledgerEl = document.getElementById('wl-ledger-chart');
     if (ledgerEl) {
-      ledgerEl.innerHTML = S.wlLedger ? _wlLedgerChart(S.wlLedger) : '<p class="not-built">running_time_ledger_by_hour has not been built yet.</p>';
+      ledgerEl.innerHTML = S.wlLedger ? _wlLedgerChart(S.wlLedger) : '<p class="not-built">The table running_time_ledger_by_hour has not been built yet.</p>';
     }
 
     // Copy button
@@ -1934,7 +1947,7 @@ async function renderWorklist() {
         const accepted = S.wlBands ? S.wlBands.filter(function(r) {
           return S.wlAccepted[_wlRowKey(r)];
         }) : [];
-        const lines = ['Accepted changes — Planner\'s worklist', ''];
+        const lines = ['Accepted changes, from the planner\'s list', ''];
         accepted.forEach(function(r) {
           const extra = r.extra_min_at_p85 != null ? '+' + Number(r.extra_min_at_p85).toFixed(1) + ' min' : '';
           lines.push([r.route, r.direction, fmtHourShort(r.hour), extra].filter(Boolean).join('  '));
@@ -1954,7 +1967,7 @@ async function renderWorklist() {
           ta.select();
           document.execCommand('copy');
           document.body.removeChild(ta);
-          copyBtn.textContent = 'Text selected — press Ctrl+C';
+          copyBtn.textContent = 'Text selected. Press Ctrl+C to copy.';
           setTimeout(function() { copyBtn.textContent = 'Copy the accepted list'; }, 3000);
         }
       });
@@ -2196,7 +2209,7 @@ async function renderBuild() {
     if (z) z.textContent = words[d.zones] || String(d.zones);
     if (st) st.textContent = String(d.steps);
     if (u) u.textContent = ' steps.';
-    if (src) src.textContent = d.visual + ' visual recipes and ' + d.code + ' short Python recipes, in ' + d.zones + ' zones. Counted live from the Flow in Dataiku.';
+    if (src) src.textContent = d.visual + ' visual recipes (built without code) and ' + d.code + ' short Python recipes, in ' + d.zones + ' zones. Counted live from the Flow in Dataiku.';
   } catch (e) {
     const src = document.getElementById('bld-hl-src');
     if (src) src.textContent = 'The Flow could not be counted just now. The zones below are listed by hand.';
