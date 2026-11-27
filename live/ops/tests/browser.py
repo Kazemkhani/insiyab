@@ -25,6 +25,35 @@ LAYOUT = """() => {
  const overlaps=[];for(let i=0;i<boxes.length;i++)for(let j=i+1;j<boxes.length;j++){const a=boxes[i],b=boxes[j];if(Math.min(a.r.right,b.r.right)-Math.max(a.r.left,b.r.left)>2 && Math.min(a.r.bottom,b.r.bottom)-Math.max(a.r.top,b.r.top)>2)overlaps.push([a.text,b.text]);}
  return {overflow,overlaps};
 }"""
+# Every piece of text on the map against every other: people's names, the speech bubble, the stall label,
+# the map note, legend and credit. The older check compared names only with names, so the stall label
+# sat on "Driver" and "Depot" while the suite reported no overlap.
+MAP_TEXT_OVERLAPS = """() => {
+  const shown = e => { if (!e || !e.isConnected || e.hidden) return false; const s = getComputedStyle(e);
+    if (s.display === 'none' || s.visibility === 'hidden') return false; const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; };
+  const items = [];
+  for (const m of document.querySelectorAll('.theatre-marker')) {
+    for (const [sel, part] of [['.marker-label','name'], ['.speech-bubble','bubble'], ['.marker-ring','ring']]) {
+      const e = m.querySelector(sel);
+      if (shown(e) && (part !== 'bubble' || e.textContent.trim())) items.push({id: m.dataset.person + ' ' + part, who: m.dataset.person, r: e.getBoundingClientRect(), text: part !== 'ring'});
+    }
+  }
+  for (const [sel, id, text] of [['.stall-label','stall label',true], ['.stall-ring','stall ring',true], ['#map-note','map note',true], ['#theatre-legend','legend',true], ['.map-credit','credit',true]]) {
+    const e = document.querySelector(sel); if (shown(e)) items.push({id, who: id, r: e.getBoundingClientRect(), text});
+  }
+  const stage = document.querySelector('.map-stage').getBoundingClientRect(), bad = [];
+  for (let i = 0; i < items.length; i++) {
+    const a = items[i];
+    if (a.text && (a.r.left < stage.left - 1 || a.r.right > stage.right + 1 || a.r.top < stage.top - 1 || a.r.bottom > stage.bottom + 1)) bad.push(a.id + ' off the map');
+    for (let j = i + 1; j < items.length; j++) {
+      const b = items[j];
+      if ((!a.text && !b.text) || (a.who === b.who && !a.id.endsWith('bubble') && !b.id.endsWith('bubble'))) continue;
+      if (Math.min(a.r.right, b.r.right) - Math.max(a.r.left, b.r.left) > 1 && Math.min(a.r.bottom, b.r.bottom) - Math.max(a.r.top, b.r.top) > 1) bad.push(a.id + ' x ' + b.id);
+    }
+  }
+  return bad;
+}"""
+
 with sync_playwright() as p:
     browser = p.chromium.launch()
     for width, height in [(1920,1080),(1440,900),(390,844),(1280,720)]:
@@ -301,6 +330,9 @@ with sync_playwright() as p:
       return "ok";
     }''')
     assert overlap_ok == 'ok', f'Marker label collision detected: {overlap_ok}'
+    page.wait_for_timeout(300)
+    clash = page.evaluate(MAP_TEXT_OVERLAPS)
+    assert not clash, f'Map text overlaps after the reports: {clash}'
     # The CALLS rows must agree with the briefing on screen: every role whose report is shown reads "Reported".
     call_rows = page.locator('#calls span[data-role]').all_text_contents()
     assert call_rows == ['Reported'] * 4, f'Call rows disagree with the briefing: {call_rows}'
@@ -352,6 +384,8 @@ with sync_playwright() as p:
       return 'ok';
     }''')
     assert bubble_hit == 'ok', f'Controller bubble: {bubble_hit}'
+    clash = page.evaluate(MAP_TEXT_OVERLAPS)
+    assert not clash, f'Map text overlaps while relaying: {clash}'
     page.screenshot(path=str(shots/'theatre-05-relaying.png'), full_page=True)
     page.clock.fast_forward(2400)
     assert page.locator('[data-role=driver]').get_attribute('data-status') == 'received'
@@ -432,6 +466,34 @@ with sync_playwright() as p:
     assert '13 min' in page.locator('.stall-label').inner_text()
     page.screenshot(path=str(shots/'stall-ring.png'),full_page=False)
     print('PASS stalled bus: ring and label appear after Start incident')
+    page.close()
+
+    # --- Map text never overlaps while people speak, on the real clock at the tightest desktop size ---
+    # The fake-clock theatre test only sees bubbles once speaking has ended, so a staff bubble landing on a
+    # name could pass there. Here the run plays out in real time and the map is sampled every 400 ms.
+    page=browser.new_page(viewport={'width':1280,'height':720})
+    page.route('**/*',lambda route:route.abort() if '/api/drill/' in route.request.url or '/voice/' in route.request.url else route.continue_())
+    page.goto(url+'?ack=1')
+    page.wait_for_selector('#map[data-ready=true]')
+    page.wait_for_function('!document.querySelector("#incident").disabled')
+    page.locator('#incident').click()
+    speakers, clashes = set(), []
+    for _ in range(35):
+        page.wait_for_timeout(400)
+        clashes += page.evaluate(MAP_TEXT_OVERLAPS)
+        who = page.evaluate("document.querySelector('.theatre-marker[data-speaking]')?.dataset.person || ''")
+        if who and page.evaluate(f"!!document.querySelector('[data-person={who}] .speech-bubble').textContent.trim()"): speakers.add(who)
+    assert len(speakers) >= 3, f'Too few speech bubbles seen to prove anything: {speakers}'
+    assert not clashes, f'Map text overlapped while people spoke: {sorted(set(clashes))}'
+    # People and words are drawn above the 3D buses: nothing between a marker and #map makes its own
+    # stacking context, so the marker's z-index competes directly with the bus canvas's.
+    stack = page.evaluate("""() => { const m = document.querySelector('.theatre-marker'), bus = document.querySelector('.bus3d');
+      for (let n = m.parentElement; n && n.id !== 'map'; n = n.parentElement) { const s = getComputedStyle(n);
+        if (s.zIndex !== 'auto' || s.transform !== 'none' || s.opacity !== '1' || s.isolation !== 'auto') return 'stacking context at ' + n.className; }
+      if (bus.parentElement.id !== 'map') return 'bus canvas moved out of #map';
+      return +getComputedStyle(m).zIndex > +getComputedStyle(bus).zIndex ? 'ok' : 'buses above people'; }""")
+    assert stack == 'ok', stack
+    print(f'PASS map text: no overlap while {len(speakers)} people spoke (1280x720, real clock); people drawn above buses')
     page.close()
 
     # --- Demo mode: no-ack → drill auto-starts after ack window, zero /api/drill calls ---

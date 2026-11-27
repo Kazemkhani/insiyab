@@ -17,14 +17,28 @@ export async function mountReplay(bundle) {
   const stallRing=document.createElement('div');stallRing.className='stall-ring';stallRing.hidden=true;host.append(stallRing);
   const stallLabel=document.createElement('div');stallLabel.className='stall-label';stallLabel.hidden=true;stallLabel.textContent='Not moving · likely 13 min late';host.append(stallLabel);
   let lateRoutes = new Set(), alert = null, heat = [], stalled = null, stalledRoute = null;
+  let focus = null; // set by the theatre while an incident is framed
   const paths = model.network.routes.flatMap(r => r.directions.map(d => ({path: d.shape})));
+  // The stall label tries right, left, below, then above the stalled bus, and takes the first side that touches
+  // no person on the map (ring or name). People's positions depend on the map size, so no fixed side is safe.
+  function placeStallLabel(sp) {
+    const box=host.getBoundingClientRect(), w=stallLabel.offsetWidth, h=stallLabel.offsetHeight;
+    const people=[...host.querySelectorAll('.theatre-marker:not([data-state=hidden]) :is(.marker-ring,.marker-label)')]
+      .map(e=>e.getBoundingClientRect()).filter(r=>r.width&&r.height)
+      .map(r=>({l:r.left-box.left,t:r.top-box.top,r:r.right-box.left,b:r.bottom-box.top}));
+    const hit=(l,t)=>people.reduce((s,o)=>s+Math.max(0,Math.min(l+w,o.r)-Math.max(l,o.l))*Math.max(0,Math.min(t+h,o.b)-Math.max(t,o.t)),0);
+    const cand=[[sp.x+24,sp.y-h/2],[sp.x-24-w,sp.y-h/2],[sp.x-w/2,sp.y+24],[sp.x+24,sp.y+16],[sp.x-24-w,sp.y+16],[sp.x-w/2,sp.y-24-h]];
+    let best=null;
+    for (const [l,t] of cand) { const c=hit(l,t); if (!best||c<best.c) best={l,t,c}; if (c===0) break; }
+    stallLabel.style.left=`${best.l}px`;stallLabel.style.top=`${best.t}px`;
+  }
   function draw() {
     if (!overlay) return;
     if (alert) {const p=map.project([alert.lon,alert.lat]);pulse.style.left=`${p.x-13}px`;pulse.style.top=`${p.y-13}px`;pulse.hidden=false;} else pulse.hidden=true;
     if (stalled) {
       const sp=map.project([stalled.lon,stalled.lat]);
       stallRing.style.left=`${sp.x-16}px`;stallRing.style.top=`${sp.y-16}px`;stallRing.hidden=false;
-      stallLabel.style.left=`${sp.x+22}px`;stallLabel.style.top=`${sp.y-10}px`;stallLabel.hidden=false;
+      stallLabel.hidden=false; placeStallLabel(sp);
     } else {stallRing.hidden=true;stallLabel.hidden=true;}
     const buses = busesAt(model, seconds).map(b => ({position: lngLat(b.position), route: b.route_id}));
     host.dataset.buses = String(buses.length);
@@ -83,7 +97,9 @@ export async function mountReplay(bundle) {
     map=readyMap;overlay=readyOverlay;
     const points=paths.flatMap(p=>p.path), xs=points.map(p=>p[0]),ys=points.map(p=>p[1]);
     const fit=()=>map.fitBounds([[Math.min(...xs),Math.min(...ys)],[Math.max(...xs),Math.max(...ys)]], {padding:45,duration:0});
-    new ResizeObserver(()=>{map.resize();fit();draw();}).observe(host);
+    // After a resize (the escalation band appearing shrinks the map) keep what the view is meant to show:
+    // the incident framing while one is running, otherwise the whole network.
+    new ResizeObserver(()=>{map.resize();(focus||fit)();draw();}).observe(host);
     fit();
     map.on('move',draw);
     host.dataset.ready='true';draw();
@@ -94,6 +110,7 @@ export async function mountReplay(bundle) {
     setAlerts(alerts) {lateRoutes=new Set(alerts.filter(a=>a.watcher==='running_late').map(a=>a.route));alert=alerts[0]??null;pulse.hidden=true;draw();},
     setHeat(stops) {heat=stops;host.dataset.heat=String(stops.length);draw();},
     setBusRenderer(renderer) {busRenderer=renderer;draw();},
+    setFocus(f) {focus=f||null;},
     stallBus(lon, lat, route) {
       stalled={lon,lat}; stalledRoute=route||null;
       if (reduced.matches) { if (map) map.jumpTo({center:[lon,lat],zoom:14}); }

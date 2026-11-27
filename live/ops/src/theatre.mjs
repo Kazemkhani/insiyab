@@ -13,14 +13,17 @@ export const DRILL_WORDS = {
   controller:'I choose: send the standby bus.',
 };
 
-// Illustrative positions (not from GPS/roster; labelled as such).
-const LOCS = {
-  driver:     [55.2708, 25.2048], // near alert, labelled "on route 310 (illustrative)"
-  depot:      [55.3200, 25.2290], // NE illustrative depot
-  station:    [55.2650, 25.1960], // SW illustrative station
-  planning:   [55.2900, 25.2010], // E illustrative planning desk
-  controller: [55.3100, 25.2560], // N illustrative control centre
+// Illustrative positions (not from GPS/roster; labelled as such), set around the alert in degrees [lon, lat].
+// They are spread wide enough that, once the map fits them (fitPeople), no two people share screen space.
+// The driver is the stalled bus's driver, so sits on the alert, lifted clear of the stall ring by DRIVER_LIFT.
+const SPREAD = {
+  driver:     [ 0.000,  0.000],
+  depot:      [ 0.075,  0.020], // east
+  station:    [-0.055, -0.045], // south-west
+  planning:   [ 0.050, -0.045], // south-east
+  controller: [-0.035,  0.070], // north-west
 };
+const DRIVER_LIFT = 26; // px: stall ring is 32 px and pulses to 1.4x, so its top reaches 22 px above the bus
 const ILLUSTRATIVE = {driver:'on route 310 (illustrative)', depot:'illustrative location',
   station:'illustrative location', planning:'illustrative location', controller:'illustrative location'};
 const LABEL = {driver:'Driver', depot:'Depot', station:'Station',
@@ -78,7 +81,7 @@ function resolveMarkerLabelCollisions(markers) {
     for (const m of Object.values(markers)) {
       if (!m.added) continue;
       const st = m.el.dataset.state;
-      if (['hidden','calling','decided','sent','received'].includes(st)) continue;
+      if (['hidden','calling'].includes(st)) continue; // the only states whose name is not shown
       const lbl = m.el.querySelector('.marker-label');
       if (lbl) items.push({ lbl, dx: 0 });
     }
@@ -105,17 +108,27 @@ function resolveMarkerLabelCollisions(markers) {
   });
 }
 
-export function mountTheatre(map, alert, onRoleTalked) {
+export function mountTheatre(map, alert, onRoleTalked, setFocus = () => {}) {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const markers = {};
   const legend = document.getElementById('theatre-legend');
-  let lastPhase = null, lastRoles = {}, theatreTimers = [], panDone = false, followMap = null;
+  let lastPhase = null, lastRoles = {}, theatreTimers = [], panDone = false, followMap = null, settleMap = null;
 
+  const LOCS = Object.fromEntries(Object.entries(SPREAD).map(([r, [dx, dy]]) => [r, [alert.lon + dx, alert.lat + dy]]));
   for (const role of Object.keys(LOCS)) {
     const el = makeMarkerEl(role);
-    const mk = new maplibregl.Marker({element: el, anchor: 'bottom'})
+    const mk = new maplibregl.Marker({element: el, anchor: 'bottom', offset: role === 'driver' ? [0, -DRIVER_LIFT] : [0, 0]})
       .setLngLat(LOCS[role]);
     markers[role] = {el, mk, added: false};
+  }
+  // Re-place the speaking person's bubble whenever the map moves (the fit animation, or a presenter dragging).
+  function follow() {
+    if (followMap) return;
+    // The bubble follows every frame. The controller's nudge waits for the camera to settle: re-measuring it
+    // on every frame let the icon hop between spots mid-animation.
+    followMap = () => { if (speaking) placeBubble(speaking); };
+    settleMap = () => { if (markers.controller.added) clearControllerSpot(); if (speaking) placeBubble(speaking); };
+    map.on('move', followMap); map.on('moveend', settleMap);
   }
 
   function show(role) {
@@ -148,7 +161,12 @@ export function mountTheatre(map, alert, onRoleTalked) {
     const others = Object.entries(markers).filter(([r, o]) => r !== 'controller' && o.added && o.el.isConnected)
       .map(([, o]) => o.el.getBoundingClientRect());
     const c = m.el.getBoundingClientRect();
-    const clear = (dx, dy) => !others.some(o => c.left + dx < o.right && c.right + dx > o.left && c.top + dy < o.bottom && c.bottom + dy > o.top);
+    const stage = (m.el.closest('.map-stage') || document.body).getBoundingClientRect();
+    const note = document.getElementById('map-note');
+    const topLimit = note && note.offsetWidth ? note.getBoundingClientRect().bottom + 4 : stage.top + 4;
+    const onMap = (dx, dy) => c.left + dx >= stage.left + 4 && c.right + dx <= stage.right - 4 && c.top + dy >= topLimit && c.bottom + dy <= stage.bottom - 4;
+    const clear = (dx, dy) => onMap(dx, dy) && !others.some(o => c.left + dx < o.right && c.right + dx > o.left && c.top + dy < o.bottom && c.bottom + dy > o.top);
+    if (clear(0, 0)) return;
     for (const d of [70, 110, 150]) for (const [dx, dy] of [[d,0],[0,-d],[-d,0],[0,d],[d,-d],[-d,-d],[d,d],[-d,d]])
       if (clear(dx, dy)) { m.mk.setOffset([dx, dy]); return; }
   }
@@ -161,7 +179,11 @@ export function mountTheatre(map, alert, onRoleTalked) {
     const frame = (host.closest('.map-stage') || document.body).getBoundingClientRect();
     const others = Object.entries(markers).filter(([r, m]) => r !== role && m.added && m.el.isConnected)
       .map(([, m]) => m.el.getBoundingClientRect());
-    const stall = document.querySelector('.stall-label'); if (stall && !stall.hidden) others.push(stall.getBoundingClientRect());
+    // Other text on the map that the bubble must not cover.
+    for (const sel of ['.stall-label', '.stall-ring', '#map-note', '#theatre-legend', '.map-credit']) {
+      const e = document.querySelector(sel);
+      if (e && !e.hidden && e.offsetWidth) others.push(e.getBoundingClientRect());
+    }
     const overlap = (l, t) => others.reduce((sum, o) =>
       sum + Math.max(0, Math.min(l + W, o.right) - Math.max(l, o.left)) * Math.max(0, Math.min(t + H, o.bottom) - Math.max(t, o.top)), 0);
     const inside = (l, t) => l >= frame.left + 4 && l + W <= frame.right - 4 && t >= frame.top + 4 && t + H <= frame.bottom - 4;
@@ -181,20 +203,35 @@ export function mountTheatre(map, alert, onRoleTalked) {
       if (!best || cost < best.cost) best = {l, t, cost};
       if (cost === 0) break;
     }
-    if (!best) return;
+    if (!best) { // map smaller than any candidate: pin to the top-right corner rather than leave it off-screen
+      best = {l: Math.max(frame.left + 4, frame.right - 4 - W), t: frame.top + 4};
+    }
     host.dataset.bubbleSide = 'free';
     Object.assign(b.style, {left: (best.l - c.left) + 'px', top: (best.t - c.top) + 'px', right: 'auto', bottom: 'auto', transform: 'none'});
   }
 
 
-  function clearTimers() { theatreTimers.forEach(clearTimeout); theatreTimers = []; panDone = false; }
+  function clearTimers() { theatreTimers.forEach(clearTimeout); theatreTimers = []; } // the framing is reset only by reset()
   function later(fn, ms) { theatreTimers.push(setTimeout(fn, ms)); }
 
+  // Fit all five people on screen. Padding is the room each marker needs: markers hang ABOVE their point
+  // (ring, name, voice bars, up to ~135 px for the lifted driver), are 140 px wide, and must clear the
+  // map note at the top and the legend at the bottom. The zoom therefore grows with the map, and so does
+  // the spacing between people, instead of a fixed zoom that crowds them on a small screen.
+  function frame(duration) {
+    const note = document.getElementById('map-note');
+    const top = (note && note.offsetWidth ? note.offsetTop + note.offsetHeight : 0) + 140;
+    const pts = Object.values(LOCS);
+    const lons = pts.map(p => p[0]), lats = pts.map(p => p[1]);
+    map.fitBounds([[Math.min(...lons), Math.min(...lats)], [Math.max(...lons), Math.max(...lats)]],
+      {padding: {top, bottom: 64, left: 90, right: 90}, maxZoom: 13, duration,
+       easing: t => t < 0.5 ? 2*t*t : -1+(4-2*t)*t});
+  }
   function panToIncident() {
-    if (panDone || reduced.matches) { panDone = true; return; }
+    if (panDone) return;
     panDone = true;
-    map.flyTo({center: [alert.lon, alert.lat], zoom: 11.5, duration: 1200,
-      easing: t => t < 0.5 ? 2*t*t : -1+(4-2*t)*t});
+    frame(reduced.matches ? 0 : 1200);
+    setFocus(() => frame(0)); // a resize re-frames the people instead of resetting to the whole network
   }
 
   // Show four staff in calling state, then stagger their talking.
@@ -206,6 +243,7 @@ export function mountTheatre(map, alert, onRoleTalked) {
   // clock, so the state transition must NOT live inside the streamWords callback.
   function startStaffCalls() {
     panToIncident();
+    follow();
     for (const role of ['driver','depot','station','planning']) show(role);
     for (const role of ['driver','depot','station','planning']) {
       const delay = TALK_DELAY_MS[role];
@@ -250,8 +288,8 @@ export function mountTheatre(map, alert, onRoleTalked) {
       clearControllerSpot();
       streamWords(bubble('controller'), DRILL_WORDS.controller, reduced);
       placeControllerBubble();
-      // Marker screen positions change whenever the map moves (the fly-to may still be running), so re-place each time.
-      if (!followMap) { followMap = () => { clearControllerSpot(); if (speaking) placeBubble(speaking); }; map.on('move', followMap); }
+      // Marker screen positions change whenever the map moves (the fit may still be running), so re-place each time.
+      panToIncident(); follow();
     }
 
     // Relay sweep: lifecycle role statuses drive reported/calling → sent → received.
@@ -274,7 +312,10 @@ export function mountTheatre(map, alert, onRoleTalked) {
 
   function reset() {
     clearTimers();
-    if (followMap) { map.off('move', followMap); followMap = null; }
+    if (followMap) { map.off('move', followMap); map.off('moveend', settleMap); followMap = settleMap = null; }
+    setFocus(null); panDone = false;
+    if (speaking && markers[speaking]) delete markers[speaking].el.dataset.speaking;
+    speaking = null;
     for (const role of Object.keys(markers)) {
       const m = markers[role];
       if (m.added) { m.mk.remove(); m.added = false; }

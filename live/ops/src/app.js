@@ -14,7 +14,7 @@ async function start() {
   replay.setAlerts(window.INSIYAB_OPS_DATA.alerts.alerts);
   if (alert) {
     const briefing = mountBriefing(alert);
-    const theatre = mountTheatre(replay.map, alert, (role) => briefing.addRoleReport(role));
+    const theatre = mountTheatre(replay.map, alert, (role) => briefing.addRoleReport(role), replay.setFocus);
     mountControl(alert, replay, theatre, briefing);
   }
   mountJudge(window.INSIYAB_OPS_DATA.judge);

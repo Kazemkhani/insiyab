@@ -52,12 +52,12 @@ footer{border-top:1px solid var(--insiyab-ink-25);padding:14px 28px}.timeline{di
 .marker-label{display:flex;flex-direction:column;align-items:center;background:var(--insiyab-ivory);padding:2px 5px;border-radius:2px;gap:1px}
 .marker-name{font-size:18px;font-family:Overpass,sans-serif;font-weight:600;white-space:nowrap;line-height:1.15}
 /* Shared map legend: shown once, bottom-left of the map stage, when markers first appear */
-#theatre-legend{position:absolute;bottom:28px;left:8px;background:var(--insiyab-ivory);border:1px solid var(--insiyab-ink-25);border-radius:3px;padding:4px 7px;font-size:11px;line-height:1.5;color:var(--insiyab-ink-50);z-index:5;pointer-events:none}
+#theatre-legend{position:absolute;bottom:44px;left:8px;background:var(--insiyab-ivory);border:1px solid var(--insiyab-ink-25);border-radius:3px;padding:4px 7px;font-size:11px;line-height:1.5;color:var(--insiyab-ink-50);z-index:5;pointer-events:none}
 .theatre-marker.received .marker-name{color:var(--insiyab-teal)}
 
 /* Voice-wave: 5 animated bars, ink colour; shown only while talking */
-.voice-wave{display:none;align-items:flex-end;gap:2px;height:18px;overflow:hidden}
-.theatre-marker[data-state=talking] .voice-wave,.theatre-marker[data-state=decided] .voice-wave{display:flex}
+.voice-wave{display:flex;visibility:hidden;align-items:flex-end;gap:2px;height:18px;overflow:hidden}
+.theatre-marker[data-state=talking] .voice-wave,.theatre-marker[data-state=decided] .voice-wave{visibility:visible}
 .voice-wave span{width:3px;background:var(--insiyab-ink);border-radius:1.5px;height:6px;animation:wave-bar .65s ease-in-out infinite alternate}
 .voice-wave span:nth-child(1){animation-delay:.00s;height:8px}
 .voice-wave span:nth-child(2){animation-delay:.10s;height:14px}
@@ -78,9 +78,8 @@ footer{border-top:1px solid var(--insiyab-ink-25);padding:14px 28px}.timeline{di
 .theatre-marker[data-state=hidden] .speech-bubble,.theatre-marker[data-state=calling] .speech-bubble,.theatre-marker[data-state=reported] .speech-bubble,.theatre-marker[data-state=sent] .speech-bubble,.theatre-marker[data-state=received] .speech-bubble{display:none}
 /* Source note removed from marker DOM; shared #theatre-legend carries the label */
 .theatre-marker .source-note{display:none}
-/* Hide labels in calling state (ring-only during attention phase) and after the decision,
- * preventing text overlap when two markers are geographically close on the map. */
-.theatre-marker[data-state=calling] .marker-label,.theatre-marker[data-state=decided] .marker-label,.theatre-marker[data-state=sent] .marker-label,.theatre-marker[data-state=received] .marker-label{display:none}
+/* Calling is ring-only. The label keeps its space (visibility, not display) so the ring never jumps when the name appears. */
+.theatre-marker[data-state=calling] .marker-label{visibility:hidden}
 
 /* Briefing panel */
 #briefing h2{color:var(--insiyab-ink);letter-spacing:.12em;font-size:14px;margin-bottom:8px}
@@ -143,3 +142,9 @@ footer{border-top:1px solid var(--insiyab-ink-25);padding:14px 28px}.timeline{di
 
 /* One bubble at a time: only the person speaking now */
 .theatre-marker:not([data-speaking]) .speech-bubble{display:none!important}
+
+/* People on the map: MapLibre positions each marker absolutely by transform. This file's .theatre-marker
+ * position:relative used to win over MapLibre's rule and stacked the markers in flow, pushing each one
+ * 81 px further down than the last. People and their words sit above the 3D buses (z 2) and the stall label (z 3). */
+.theatre-marker.maplibregl-marker{position:absolute;top:0;left:0;z-index:5}
+.theatre-marker[data-speaking]{z-index:6}
