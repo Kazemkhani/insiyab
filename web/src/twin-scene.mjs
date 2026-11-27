@@ -12,10 +12,10 @@ export function showTwin(host,person,step,model,decision){
   const palette=Object.fromEntries(['paper','ink','flow','over','spare','simulated','line','grey','muted'].map(n=>[n,hex(n)]));
   host.replaceChildren();host.dataset.role=person.id;host.dataset.kind=step.kind;
   const title=document.createElement('span');title.id='scene-title';title.className='scene-title';title.textContent=person.title;host.append(title);
-  const canvas=graphics?.canvas??document.createElement('canvas');canvas.setAttribute('aria-label',`${person.title}. Interactive third-person illustration. Drag to look around. Seat counts come from the selected story.`);canvas.setAttribute('role','img');host.append(canvas);
-  const tools=document.createElement('div');tools.className='scene-tools';tools.innerHTML='<button type="button" data-camera>See the seats</button><button type="button" data-replay>Replay arrival</button>';host.append(tools);
+  const canvas=graphics?.canvas??document.createElement('canvas');canvas.setAttribute('aria-label',`${person.title}. Interactive third-person illustration. Drag to look around. The seat counts come from this story.`);canvas.setAttribute('role','img');host.append(canvas);
+  const tools=document.createElement('div');tools.className='scene-tools';tools.innerHTML='<button type="button" data-camera>See the seats</button><button type="button" data-replay>Watch again</button>';host.append(tools);
   let renderer=graphics?.renderer;
-  try{if(!renderer){renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false});graphics={canvas,renderer};}}catch{canvas.remove();tools.remove();const message=document.createElement('p');message.className='scene-failure';message.textContent='3D is unavailable on this graphics chip. The same seat counts and story are shown alongside.';host.append(message);return;}
+  try{if(!renderer){renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false});graphics={canvas,renderer};}}catch{canvas.remove();tools.remove();const message=document.createElement('p');message.className='scene-failure';message.textContent='This device cannot draw the 3D scene. The same seat counts and story are shown beside it.';host.append(message);return;}
   renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
   renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.setClearColor(palette.paper);
   renderer.toneMapping=THREE.NoToneMapping;
@@ -59,7 +59,7 @@ export function showTwin(host,person,step,model,decision){
   box(160,.12,140,'paper',scene,[0,-.15,0],{unlit:true});
   if(step.kind==='simulated'){const badge=document.createElement('span');badge.className='scene-simulation';badge.textContent='SIMULATED';host.append(badge);}
   const value=step.after??step.before??{},seatCount=Number.isInteger(value.seats)?value.seats:null,load=Number.isInteger(value.load)?value.load:null;
-  if(seatCount!==null&&load!==null){const reading=document.createElement('div');reading.className='scene-reading';reading.innerHTML=`<strong>${load} passengers</strong><span>${seatCount} seats · cutaway view</span>`;host.append(reading);}
+  if(seatCount!==null&&load!==null){const reading=document.createElement('div');reading.className='scene-reading';reading.innerHTML=`<strong>${load} passengers</strong><span>${seatCount} seats · roof cut away</span>`;host.append(reading);}
   const actors=[],moving=[],addedSeats=[];let requestDemo=null;
   function bus(parent,seats,passengers,position,scale=1){
     const g=new THREE.Group();g.name='bus';g.position.set(...position);g.scale.setScalar(scale);parent.add(g);
@@ -96,11 +96,11 @@ export function showTwin(host,person,step,model,decision){
     const swap=decision?.swaps?.[0];
     if(swap){
       const after=step.kind==='simulated';bus(scene,after?swap.to.seats:swap.from.seats,swap.from.largest_load,[-1.5,1.35,.25],.22);bus(scene,after?swap.from.seats:swap.to.seats,swap.to.largest_load,[1.4,1.35,.25],.22);
-      label(`${swap.from.largest_load} at trip peak`, -1.5,2.05,.25,2.1);label(`${swap.to.largest_load} at trip peak`,1.4,2.05,.25,2.1);
+      label(`${swap.from.largest_load} at the fullest`, -1.5,2.05,.25,2.1);label(`${swap.to.largest_load} at the fullest`,1.4,2.05,.25,2.1);
     }
-    label(step.kind==='simulated'?'PROPOSED EXCHANGE':'FIND THE SEAT SHORTAGE',0,4.5,-1,5);
+    label(step.kind==='simulated'?'PROPOSED SWAP':'WHICH BUS IS TOO SMALL?',0,4.5,-1,5);
     streetCamera.set(8,7,11);seatCamera.set(0,9,9);target.set(0,1.5,0);
-    tools.querySelector('[data-camera]').textContent='Look at the plan';tools.querySelector('[data-replay]').textContent='Replay change';
+    tools.querySelector('[data-camera]').textContent='Look at the plan';tools.querySelector('[data-replay]').textContent='Watch again';
   }else if(driver){
     box(6,.16,28,'muted',scene,[0,0,-10]);for(let i=-1;i>-24;i-=3)box(.10,.02,1.5,'paper',scene,[.8,.1,i]);
     box(2,.25,27,'line',scene,[4,.04,-10]);
@@ -114,10 +114,10 @@ export function showTwin(host,person,step,model,decision){
     for(let i=0;i<4;i++)box(.16,.045,.12,'line',scene,[.3+i*.3,1.38,-.72]);
     const stop=new THREE.Group();scene.add(stop);stop.position.set(3.8,0,-9);
     cylinder(.045,.045,2.8,'ink',stop,[0,1.4,0]);box(.9,.5,.12,'paper',stop,[0,2.75,0]);
-    const reading=document.createElement('div');reading.className='scene-reading';reading.innerHTML=`<strong>${step.kind==='simulated'?'Request-stop concept':'Illustrative cab'}</strong><span>${step.kind==='simulated'?'No request illustrated':'Whole-day records shown alongside'}</span>`;host.append(reading);
+    const reading=document.createElement('div');reading.className='scene-reading';reading.innerHTML=`<strong>${step.kind==='simulated'?'Request stop: an idea':'Illustrative cab'}</strong><span>${step.kind==='simulated'?'No request shown in this drawing':'Records for the whole day are beside it'}</span>`;host.append(reading);
     if(step.kind==='simulated')requestDemo={stop,reading,requested:false};
     streetCamera.set(4.8,3.8,7.5);seatCamera.set(7,7,9);target.set(.3,1,-1.4);
-    tools.querySelector('[data-camera]').textContent='View the stop';tools.querySelector('[data-replay]').textContent=requestDemo?'Illustrate a request':'Replay view';
+    tools.querySelector('[data-camera]').textContent='View the stop';tools.querySelector('[data-replay]').textContent=requestDemo?'Show a request':'Watch again';
   }else{
     box(32,.15,5,'muted',scene,[0,0,-.7]);box(32,.26,4.2,'line',scene,[0,.05,3.9]);
     for(let x=-14;x<16;x+=3)box(1.4,.015,.10,'paper',scene,[x,.09,-2.0]);
@@ -129,7 +129,7 @@ export function showTwin(host,person,step,model,decision){
     const vehicle=bus(scene,seatCount,load,[-1,0,-.3]);if(step.motion!=='capacity-change')moving.push({object:vehicle,from:-17,to:-1});
     if(phone){
       const device=box(.28,.46,.05,'ink',p,[-.34,1.20,-.25]);device.rotation.x=-.25;box(.23,.36,.06,'paper',p,[-.34,1.20,-.25]);
-      label('Voluntary choice · Khutwa',1.8,3.3,3.7,4.1);
+      label('Your choice · Khutwa',1.8,3.3,3.7,4.1);
     }
     target.set(-.7,.8,1.0);streetCamera.set(11,7.5,12.5);seatCamera.set(0,18,7);
   }
@@ -147,9 +147,9 @@ export function showTwin(host,person,step,model,decision){
     draw();if(p<1)raf=requestAnimationFrame(animate);
   }
   function replay(){cancelAnimationFrame(raf);start=performance.now();raf=requestAnimationFrame(animate);}
-  tools.querySelector('[data-replay]').onclick=e=>{if(requestDemo){requestDemo.requested=!requestDemo.requested;moving.length=0;moving.push({object:requestDemo.stop,axis:'z',from:requestDemo.stop.position.z,to:requestDemo.requested?-4.5:-9});requestDemo.reading.querySelector('span').textContent=requestDemo.requested?'Stop requested · illustration only':'No request illustrated';e.currentTarget.textContent=requestDemo.requested?'Clear illustrated request':'Illustrate a request';}replay();};
-  tools.querySelector('[data-camera]').onclick=e=>{isSeats=!isSeats;camera.position.copy(isSeats?seatCamera:streetCamera);controls.target.copy(target);controls.update();e.currentTarget.textContent=isSeats?'Third-person view':planner?'Look at the plan':driver?'View the stop':'See the seats';draw();};
-  canvas.onwebglcontextlost=event=>{event.preventDefault();title.textContent='3D paused · graphics context lost. Counts remain alongside.';};
+  tools.querySelector('[data-replay]').onclick=e=>{if(requestDemo){requestDemo.requested=!requestDemo.requested;moving.length=0;moving.push({object:requestDemo.stop,axis:'z',from:requestDemo.stop.position.z,to:requestDemo.requested?-4.5:-9});requestDemo.reading.querySelector('span').textContent=requestDemo.requested?'Stop requested · illustration only':'No request shown in this drawing';e.currentTarget.textContent=requestDemo.requested?'Clear the request':'Show a request';}replay();};
+  tools.querySelector('[data-camera]').onclick=e=>{isSeats=!isSeats;camera.position.copy(isSeats?seatCamera:streetCamera);controls.target.copy(target);controls.update();e.currentTarget.textContent=isSeats?'See the whole scene':planner?'Look at the plan':driver?'View the stop':'See the seats';draw();};
+  canvas.onwebglcontextlost=event=>{event.preventDefault();title.textContent='3D drawing paused. The counts are still shown beside it.';};
   resize();replay();
   const api={scene,camera,renderer,role:person.id,kind:step.kind,get standingBounds(){scene.updateMatrixWorld(true);return scene.getObjectsByProperty('name','passenger-above-seats').map(p=>{const box=new THREE.Box3().setFromObject(p);return {min:box.min.toArray(),max:box.max.toArray()};});},get frames(){return frames;},get moving(){return moving.map(m=>m.object.position.x);},reduced};window.insiyabScene=api;
   active={dispose(){disposed=true;cancelAnimationFrame(raf);observer.disconnect();controls.dispose();host.replaceChildren();scene.traverse(o=>{o.geometry?.dispose();o.shadow?.map?.dispose();if(o.material?.map)o.material.map.dispose();if(o.material)o.material.dispose?.();});for(const m of materials.values())m.dispose();renderer.renderLists.dispose();}};

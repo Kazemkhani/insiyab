@@ -1180,10 +1180,10 @@ body>#print-order {
   display: none;
 }
 .gap-view .legend .over::after {
-  content: ' · Passengers';
+  content: '';
 }
 .gap-view .legend::after {
-  content: '━ Spare seats';
+  content: '━ Empty seats';
   color: var(--spare);
 }
 .error-strip strong {

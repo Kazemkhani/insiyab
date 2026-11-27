@@ -32,12 +32,12 @@
     $('morning-link').setAttribute('href', window.location.pathname);
     $('stop-eyebrow').textContent = 'Stop ' + (name ? id : 'not found');
     if (!name) {
-      $('stop-name').textContent = 'This stop is not in the day the page holds.';
-      $('stop-when').textContent = 'The address asked for a stop the bundle does not have.';
+      $('stop-name').textContent = 'This stop is not in the day this page shows.';
+      $('stop-when').textContent = 'The link asks for a stop this data does not have.';
       $('board').hidden = true; $('stop-note').hidden = true; show('s-stop'); return;
     }
     $('stop-name').textContent = name;
-    $('stop-when').textContent = 'The next buses from ' + K.clock(D.now) + ' on ' + day + ', the day this prototype replays.';
+    $('stop-when').textContent = 'The next buses after ' + K.clock(D.now) + ' on ' + day + ', the day this page replays.';
     var buses = K.nextBuses(D.boards[id], D.now, 6), list = $('board'); list.textContent = '';
     buses.forEach(function (b) {
       var li = el('li'), top = el('div', 'top');
@@ -55,13 +55,13 @@
     var f = D.forecasts[id] || [], fl = $('stop-forecast-list'); fl.textContent = '';
     f.sort(function (a, b) { return a[1] - b[1] || a[0] - b[0]; }).forEach(function (r) {
       var li = el('li'); li.appendChild(el('span', 'tag forecast', 'Forecast'));
-      li.appendChild(document.createTextNode('Route ' + D.routes[r[0]] + ', ' + K.clock(r[1]) + ' to ' + K.clock(r[2]) + ': about ' + K.plural(whole(r[3]), 'boarding', 'boardings') +
-        ' (between ' + whole(r[4]) + ' and ' + whole(r[5]) + '), forecast at ' + K.clock(r[6]) + '.'));
+      li.appendChild(document.createTextNode('Route ' + D.routes[r[0]] + ', ' + K.clock(r[1]) + ' to ' + K.clock(r[2]) + ': about ' + K.plural(whole(r[3]), 'person getting on', 'people getting on') +
+        ' (between ' + whole(r[4]) + ' and ' + whole(r[5]) + '). Forecast made at ' + K.clock(r[6]) + '.'));
       fl.appendChild(li);
     });
     $('stop-forecast').hidden = f.length === 0;
-    $('stop-note').textContent = onTheDay + ', each bus left this stop with the load shown: the passengers on board, against its seats. ' +
-      'The forecast is of boardings at the stop, an hour ahead; the bundle holds no forecast of each bus\u2019s load.';
+    $('stop-note').textContent = onTheDay + ', each bus left this stop with the passengers on board shown here, and its seats. ' +
+      'The forecast is of people getting on at the stop, one hour ahead. This data has no forecast of how full each bus will be.';
     show('s-stop');
   }
 
@@ -83,9 +83,9 @@
     var fact = function (tag, cls, text) { var li = el('li'); li.appendChild(el('span', 'tag ' + cls, tag)); li.appendChild(document.createTextNode(text)); facts.appendChild(li); };
     fact('How full', '', onTheDay + ' it left this stop with ' + u.load + ' passengers on board and ' + u.seats + ' seats.');
     if (u.left != null) fact('How late', '', onTheDay + ' it left ' + K.lateness(u.left - u.depart) + (Math.abs(u.left - u.depart) >= 60 ? ', at ' + K.clock(u.left) : '') + '.');
-    if (u.forecast_late) fact('Forecast', 'forecast', 'Lateness, forecast ' + K.plural(u.forecast_late.stops_ahead, 'stop', 'stops') + ' before it arrived: ' + K.lateness(u.forecast_late.seconds) + '.');
-    if (u.forecast_boardings) fact('Forecast', 'forecast', 'Boardings here on this route, ' + K.clock(u.forecast_boardings.from) + ' to ' + K.clock(u.forecast_boardings.to) + ', forecast at ' + K.clock(u.forecast_boardings.made) + ': about ' +
-      whole(u.forecast_boardings.forecast) + ' (between ' + whole(u.forecast_boardings.lo) + ' and ' + whole(u.forecast_boardings.hi) + ').');
+    if (u.forecast_late) fact('Forecast', 'forecast', 'How late it would be, forecast ' + K.plural(u.forecast_late.stops_ahead, 'stop', 'stops') + ' before it got here: ' + K.lateness(u.forecast_late.seconds) + '.');
+    if (u.forecast_boardings) fact('Forecast', 'forecast', 'People getting on here, on this route, ' + K.clock(u.forecast_boardings.from) + ' to ' + K.clock(u.forecast_boardings.to) + ': about ' +
+      whole(u.forecast_boardings.forecast) + ' (between ' + whole(u.forecast_boardings.lo) + ' and ' + whole(u.forecast_boardings.hi) + '). Forecast made at ' + K.clock(u.forecast_boardings.made) + '.');
     $('stop-link').setAttribute('href', '?stop=' + encodeURIComponent(u.stop_id));
     show('s-usual');
   }
@@ -120,8 +120,8 @@
         list.appendChild(li);
       });
       $('buys').hidden = false;
-      $('simulated').textContent = 'Simulated. Nothing was booked and no points were paid: this page shows what an offer could look like. ' +
-        (offer.assumption ? 'The expected effect is an assumption: ' + offer.assumption : '');
+      $('simulated').textContent = 'Simulated. Nothing was booked and no points were paid. This page shows what an offer could look like. ' +
+        (offer.assumption ? 'What we expect is an assumption: ' + offer.assumption : '');
       $('simulated').hidden = false;
     } else {
       $('done-eyebrow').textContent = 'You kept your usual bus';
