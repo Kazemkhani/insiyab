@@ -17,10 +17,10 @@ concurrency:
   cancel-in-progress: true
 jobs:
   gates:
-    runs-on: ubuntu-latest
+    # The site's browser suite insists on a real Metal graphics chip (web/tests/browser.py), so only a Mac can pass it.
+    # Standard macOS runners are free while this repository is public.
+    runs-on: macos-latest
     timeout-minutes: 60   # the engine's test alone took 641 seconds on one thread (see scripts/gates.sh)
-    env:
-      NODE_OPTIONS: --test-reporter=tap   # live/tests/run.sh reads node --test's TAP lines
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -30,12 +30,14 @@ jobs:
         with:
           node-version: '22'
       - name: The engine's libraries
-        run: python3 -m pip install -q -r model/requirements.txt lightgbm
+        run: |
+          brew list libomp >/dev/null 2>&1 || brew install -q libomp   # LightGBM needs it on a Mac
+          python3 -m pip install -q -r model/requirements.txt lightgbm
       - name: The site's packages
         run: npm ci --prefix web --no-audit --no-fund
       - name: The browser the suites open
         run: |
-          python3 -m pip install -q playwright
+          python3 -m pip install -q playwright uv   # live/ops/tests/run.sh starts its browser through uv
           python3 -m playwright install --with-deps chromium
       - name: The gates
         run: |
