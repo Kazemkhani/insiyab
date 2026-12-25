@@ -1,4 +1,4 @@
-# The gates, on every push to main. Lane 3's. It needs no secret.
+# The gates, on every push to main, on every pull request into it, and whenever started by hand. Lane 3's. It needs no secret.
 # It fails loudly unless the last line of bash scripts/gates.sh is ALL GATES PASS.
 # Beyond Python 3 and Node it installs only what the gates themselves import today: the engine's libraries
 # (model/requirements.txt, and LightGBM), the site's packages (web/package-lock.json), and the browser
@@ -7,10 +7,13 @@ name: gates
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
 permissions:
   contents: read
 concurrency:
-  group: gates-main
+  group: gates-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   gates:
