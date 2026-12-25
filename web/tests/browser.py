@@ -13,6 +13,8 @@ with sync_playwright() as p:
     for width,height,reduced in [(1280,720,False),(390,844,False),(320,568,False),(844,390,False),(390,844,True)]:
         context=browser.new_context(viewport={'width':width,'height':height},reduced_motion='reduce' if reduced else 'no-preference',offline=True)
         page=context.new_page();errors=[];remote=[]
+        # The replay clock starts at once and runs 300 times faster than real time, so keep the hour it opened at: reading it later measures the machine, not the site.
+        page.add_init_script("""(()=>{let value;Object.defineProperty(window,'insiyab',{configurable:true,get:()=>value,set(next){value=next;window.openedAt??=next.time;}});})()""")
         page.on('pageerror',lambda error:errors.append(str(error)))
         page.on('request',lambda req:remote.append(req.url) if req.url.startswith(('http:','https:')) else None)
         started=time.monotonic();page.goto(site.as_uri()+'/index.html');page.locator('#guide-explore').click();page.wait_for_function('window.insiyab && insiyab.deck.isInitialized && insiyab.map?.isSourceLoaded("basemap")')
@@ -25,8 +27,11 @@ with sync_playwright() as p:
         if shots and width in [1280,390] and not reduced:page.screenshot(path=str(shots/f'overview-{width}x{height}.png'))
         page.locator('#record-inspector').evaluate('(e)=>e.open=true')
         page.locator('.forecast-summary').evaluate('(e)=>e.open=true')
-        check(page.evaluate("Math.abs(insiyab.time-(INSIYAB_BUNDLE['metrics.json'].targets.find(t=>t.level==='route'&&t.target==='boardings').split.origins[0]))<120"),f'{width}: opens at untouched evaluation hours')
-        first=page.evaluate('insiyab.time');page.wait_for_timeout(250);second=page.evaluate('insiyab.time')
+        check(page.evaluate("Math.abs(window.openedAt-(INSIYAB_BUNDLE['metrics.json'].targets.find(t=>t.level==='route'&&t.target==='boardings').split.origins[0]))<120"),f'{width}: opens at untouched evaluation hours')
+        first=page.evaluate('insiyab.time')
+        if reduced:page.wait_for_timeout(250)
+        else:page.wait_for_function('first=>insiyab.time>first',arg=first,timeout=5000)
+        second=page.evaluate('insiyab.time')
         check(second==first if reduced else second>first,f'{width}: reduced motion respected' if reduced else f'{width}: clock and buses moving')
         page.evaluate('insiyab.setTime(insiyab.model.meta.origins[0]+3600)')
         page.wait_for_timeout(150)

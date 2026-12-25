@@ -38,7 +38,7 @@ jobs:
       - name: The browser the suites open
         run: |
           python3 -m pip install -q playwright uv   # live/ops/tests/run.sh starts its browser through uv
-          python3 -m playwright install --with-deps chromium
+          python3 -m playwright install --with-deps chromium webkit
       - name: The gates
         run: |
           set -o pipefail
