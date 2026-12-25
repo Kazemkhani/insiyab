@@ -18,7 +18,7 @@ concurrency:
 jobs:
   gates:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 60   # the engine's test alone took 641 seconds on one thread (see scripts/gates.sh)
     env:
       NODE_OPTIONS: --test-reporter=tap   # live/tests/run.sh reads node --test's TAP lines
     steps:
